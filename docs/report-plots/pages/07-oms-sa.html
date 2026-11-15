@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>07 — OMS SA Health</title>
+  <link rel="stylesheet" href="shared.css" />
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>07 · OMS SA health</h1>
+        <p class="subtitle">Report panels for <code>/api/oms-sa/metrics</code> from an oms-sa-mesh run.</p>
+      </div>
+      <div class="status"><span class="status-dot"></span><span>5 publishers · 46 s</span></div>
+    </header>
+    <nav class="toc">
+      <a href="index.html">Full report</a>
+      <a href="01-overview.html">01 Overview</a>
+      <a href="02-topology.html">02 Topology</a>
+      <a href="03-traffic-timeline.html">03 Traffic</a>
+      <a href="04-packet-distribution.html">04 Packets</a>
+      <a href="05-delivery.html">05 Delivery</a>
+      <a href="06-range-sensitivity.html">06 Range</a>
+      <a class="active" href="07-oms-sa.html">07 OMS SA</a>
+      <a href="08-scenario-compare.html">08 Compare</a>
+    </nav>
+    <section class="panel">
+      <h2>Offer, amplification, delivery</h2>
+      <p class="desc">LOS metrics-grid layout. Offer assumes status@20s + position@5s per active publisher.</p>
+      <div class="metrics-grid" id="oms-metrics"></div>
+    </section>
+    <div class="two-col">
+      <section class="panel">
+        <h2>Wire mix</h2>
+        <div class="chart-wrap" id="chart-wire" style="min-height:320px"></div>
+      </section>
+      <section class="panel">
+        <h2>App delivers</h2>
+        <div class="chart-wrap" id="chart-app" style="min-height:320px"></div>
+      </section>
+    </div>
+    <section class="panel">
+      <h2>OMS traffic timeline</h2>
+      <div class="chart-wrap" id="chart-traffic" style="min-height:320px"></div>
+      <p class="caption">Stacked TX/RX/drop/deliver for oms-sa-mesh — denser than basic-mesh due to multi-source SA.</p>
+    </section>
+  </div>
+  <script type="module">
+    import { loadSummary, drawBars, drawStackedArea } from "./shared.js";
+    const s = await loadSummary();
+    const oms = s.runs["oms-sa-mesh"];
+    const m = s.oms_sa_metrics;
+    document.getElementById("oms-metrics").innerHTML = [
+      ["Offer / load", [["Publishers", m.active_nodes.join(",")],["Offer msgs/s", m.offer_msgs_per_s],["JQ TX", m.jq_tx],["DATA TX", m.data_tx],["Amplification", m.tx_amplification_data_per_originate]]],
+      ["Drops", [["Duplicate", m.dup_drops],["Not FG", m.not_fg_drops],["Drop total", oms.drop_total],["TX", oms.kinds.tx],["RX", oms.kinds.rx]]],
+      ["Delivery", [["status delivers", m.delivers_oms_status],["position delivers", m.delivers_oms_position],["Peer pairs", m.expected_peer_pairs],["FG seen", oms.fg_nodes_seen.join(",")],["Events", oms.event_count]]],
+    ].map(([t,rows]) => `<div class="metrics-panel"><h3>${t}</h3>${rows.map(([l,v])=>`<div class="metric-item"><span class="metric-label">${l}</span><span class="metric-value">${v}</span></div>`).join("")}</div>`).join("");
+
+    drawBars(document.getElementById("chart-wire"), [
+      {label:"JQ", value:oms.jq_tx, color:"#a78bfa"},
+      {label:"JR", value:oms.jr_tx, color:"#2dd4bf"},
+      {label:"DATA", value:oms.data_tx, color:"#fb923c"},
+      {label:"dup", value:oms.drops.duplicate||0, color:"#f87171"},
+      {label:"!fg", value:oms.drops.not_fg||0, color:"#fb7185"},
+    ], { xLabel:"Kind", yLabel:"Count", title:"OMS SA wire mix" });
+    drawBars(document.getElementById("chart-app"),
+      Object.entries(oms.delivers_by_app).map(([label,value])=>({
+        label: label.replace("oms_",""), value,
+        color: label.includes("position") ? "#fb923c" : "#00ff88",
+      })),
+      { xLabel:"App kind", yLabel:"Delivers", title:"Local application delivers" });
+
+    const keys=["tx","rx","drop","deliver"];
+    const rows = oms.series.tx.map((_,i)=>({
+      t:i, tx:oms.series.tx[i], rx:oms.series.rx[i], drop:oms.series.drop[i], deliver:oms.series.deliver[i]
+    }));
+    drawStackedArea(document.getElementById("chart-traffic"), keys, rows, {
+      tx:"#a78bfa", rx:"#60a5fa", drop:"#f87171", deliver:"#00ff88"
+    }, { xLabel:"Sim time (s)", yLabel:"Events / s", title:"oms-sa-mesh event rates" });
+  </script>
+</body>
+</html>

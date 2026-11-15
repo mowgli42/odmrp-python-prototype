@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>08 — Scenario Compare</title>
+  <link rel="stylesheet" href="shared.css" />
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>08 · Cross-scenario comparison</h1>
+        <p class="subtitle">Same KPI vocabulary across five headless runs for report appendices.</p>
+      </div>
+      <div class="status"><span class="status-dot"></span><span>5 scenarios</span></div>
+    </header>
+    <nav class="toc">
+      <a href="index.html">Full report</a>
+      <a href="01-overview.html">01 Overview</a>
+      <a href="02-topology.html">02 Topology</a>
+      <a href="03-traffic-timeline.html">03 Traffic</a>
+      <a href="04-packet-distribution.html">04 Packets</a>
+      <a href="05-delivery.html">05 Delivery</a>
+      <a href="06-range-sensitivity.html">06 Range</a>
+      <a href="07-oms-sa.html">07 OMS SA</a>
+      <a class="active" href="08-scenario-compare.html">08 Compare</a>
+    </nav>
+    <div class="two-col">
+      <section class="panel">
+        <h2>Trace event volume</h2>
+        <div class="chart-wrap" id="chart-events" style="min-height:320px"></div>
+      </section>
+      <section class="panel">
+        <h2>Deliveries vs drops</h2>
+        <div class="chart-wrap" id="chart-outcomes" style="min-height:320px"></div>
+      </section>
+    </div>
+    <div class="two-col">
+      <section class="panel">
+        <h2>Join Query TX</h2>
+        <div class="chart-wrap" id="chart-jq" style="min-height:280px"></div>
+      </section>
+      <section class="panel">
+        <h2>DATA TX</h2>
+        <div class="chart-wrap" id="chart-data" style="min-height:280px"></div>
+      </section>
+    </div>
+    <section class="panel">
+      <h2>Summary table</h2>
+      <div class="metrics-grid" id="table"></div>
+      <p class="caption">oms-sa-mesh dominates event volume (multi-source SA). markov-mesh shows elevated drops under link flaps. dynamic-mesh has more topology events from mobility.</p>
+    </section>
+  </div>
+  <script type="module">
+    import { loadSummary, drawBars } from "./shared.js";
+    const s = await loadSummary();
+    const c = s.comparison;
+    const short = (name) => name.replace("-mesh","");
+    drawBars(document.getElementById("chart-events"),
+      c.scenarios.map(sc=>({label:short(sc), value:c.event_counts[sc], color:"#60a5fa"})),
+      { xLabel:"Scenario", yLabel:"Events", title:"Trace events" });
+    // outcomes as delivers only in one chart; drops in colors via second draw — combine labels
+    drawBars(document.getElementById("chart-outcomes"),
+      c.scenarios.flatMap(sc => ([
+        { label: `${short(sc)}↑`, value: c.deliver_totals[sc], color: "#00ff88" },
+        { label: `${short(sc)}↓`, value: c.drop_totals[sc], color: "#f87171" },
+      ])),
+      { xLabel:"Scenario ↑deliver / ↓drop", yLabel:"Count", title:"Deliveries and drops" });
+    drawBars(document.getElementById("chart-jq"),
+      c.scenarios.map(sc=>({label:short(sc), value:c.jq_tx[sc], color:"#a78bfa"})),
+      { xLabel:"Scenario", yLabel:"JQ TX", title:"Join Query transmissions" });
+    drawBars(document.getElementById("chart-data"),
+      c.scenarios.map(sc=>({label:short(sc), value:c.data_tx[sc], color:"#fb923c"})),
+      { xLabel:"Scenario", yLabel:"DATA TX", title:"Pure DATA transmissions" });
+
+    document.getElementById("table").innerHTML = c.scenarios.map(sc => {
+      const r = s.runs[sc];
+      return `<div class="metrics-panel"><h3>${sc}</h3>
+        <div class="metric-item"><span class="metric-label">Events</span><span class="metric-value">${r.event_count}</span></div>
+        <div class="metric-item"><span class="metric-label">Delivers</span><span class="metric-value">${r.deliver_total}</span></div>
+        <div class="metric-item"><span class="metric-label">Drops</span><span class="metric-value">${r.drop_total}</span></div>
+        <div class="metric-item"><span class="metric-label">JQ / DATA</span><span class="metric-value">${r.jq_tx} / ${r.data_tx}</span></div>
+        <div class="metric-item"><span class="metric-label">Density</span><span class="metric-value">${r.graph_density}</span></div>
+        <div class="metric-item"><span class="metric-label">FG</span><span class="metric-value">${r.fg_nodes_seen.join(",")||"—"}</span></div>
+      </div>`;
+    }).join("");
+  </script>
+</body>
+</html>

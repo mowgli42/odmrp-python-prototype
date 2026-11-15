@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>04 — Packet Distribution</title>
+  <link rel="stylesheet" href="shared.css" />
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>04 · Packet &amp; drop distribution</h1>
+        <p class="subtitle">LOS-calc connection-distribution bar pattern for ODMRP wire kinds.</p>
+      </div>
+      <div class="status"><span class="status-dot"></span><span>basic-mesh + oms-sa-mesh</span></div>
+    </header>
+    <nav class="toc">
+      <a href="index.html">Full report</a>
+      <a href="01-overview.html">01 Overview</a>
+      <a href="02-topology.html">02 Topology</a>
+      <a href="03-traffic-timeline.html">03 Traffic</a>
+      <a class="active" href="04-packet-distribution.html">04 Packets</a>
+      <a href="05-delivery.html">05 Delivery</a>
+      <a href="06-range-sensitivity.html">06 Range</a>
+      <a href="07-oms-sa.html">07 OMS SA</a>
+      <a href="08-scenario-compare.html">08 Compare</a>
+    </nav>
+    <div class="two-col">
+      <section class="panel">
+        <h2>basic-mesh TX kinds</h2>
+        <p class="desc">Piggybacked text rides Join Query (ADR-002), so DATA TX is zero while JQ carries payload.</p>
+        <div class="chart-wrap" id="chart-basic"></div>
+        <div class="chart-wrap" id="chart-basic-drops" style="margin-top:12px;min-height:220px"></div>
+      </section>
+      <section class="panel">
+        <h2>oms-sa-mesh TX kinds</h2>
+        <p class="desc">After mesh_established, position/status use pure DATA — JQ remains on refresh only.</p>
+        <div class="chart-wrap" id="chart-oms"></div>
+        <div class="chart-wrap" id="chart-oms-drops" style="margin-top:12px;min-height:220px"></div>
+      </section>
+    </div>
+  </div>
+  <script type="module">
+    import { loadSummary, drawBars } from "./shared.js";
+    const s = await loadSummary();
+    const basic = s.runs["basic-mesh"];
+    const oms = s.runs["oms-sa-mesh"];
+    const colors = { JOIN_QUERY:"#a78bfa", JOIN_REPLY:"#2dd4bf", DATA:"#fb923c" };
+    drawBars(document.getElementById("chart-basic"),
+      Object.entries(basic.packet_tx_by_kind).map(([label,value])=>({label,value,color:colors[label]})),
+      { xLabel:"Kind", yLabel:"TX count", title:"basic-mesh packet TX" });
+    drawBars(document.getElementById("chart-basic-drops"),
+      Object.entries(basic.drops).map(([label,value])=>({label,value,color:"#f87171"})),
+      { xLabel:"Reason", yLabel:"Count", title:"basic-mesh drops" });
+    drawBars(document.getElementById("chart-oms"),
+      Object.entries(oms.packet_tx_by_kind).map(([label,value])=>({label,value,color:colors[label]})),
+      { xLabel:"Kind", yLabel:"TX count", title:"oms-sa-mesh packet TX" });
+    drawBars(document.getElementById("chart-oms-drops"),
+      Object.entries(oms.drops).map(([label,value])=>({label,value,color:"#f87171"})),
+      { xLabel:"Reason", yLabel:"Count", title:"oms-sa-mesh drops" });
+  </script>
+</body>
+</html>

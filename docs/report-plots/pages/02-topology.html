@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>02 — Topology Mesh</title>
+  <link rel="stylesheet" href="shared.css" />
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>02 · Topology &amp; forwarding mesh</h1>
+        <p class="subtitle">D3 positioned graph (LOS connection-graph analogue) using simulator coordinates.</p>
+      </div>
+      <div class="status"><span class="status-dot"></span><span>basic-mesh · range 130</span></div>
+    </header>
+    <nav class="toc">
+      <a href="index.html">Full report</a>
+      <a href="01-overview.html">01 Overview</a>
+      <a class="active" href="02-topology.html">02 Topology</a>
+      <a href="03-traffic-timeline.html">03 Traffic</a>
+      <a href="04-packet-distribution.html">04 Packets</a>
+      <a href="05-delivery.html">05 Delivery</a>
+      <a href="06-range-sensitivity.html">06 Range</a>
+      <a href="07-oms-sa.html">07 OMS SA</a>
+      <a href="08-scenario-compare.html">08 Compare</a>
+    </nav>
+    <section class="panel">
+      <h2>Unit-disk ring with FG highlight</h2>
+      <p class="desc">Source 0 (square), members 3/5 (green ring), FG 1/3 (amber halo). Amber chords are FG-adjacent mesh links.</p>
+      <div class="chart-wrap tall" id="chart-topology"></div>
+      <div class="legend">
+        <span><i class="swatch" style="background:#3b82f6"></i>Source</span>
+        <span><i class="swatch ring"></i>Member</span>
+        <span><i class="swatch circle" style="background:#fbbf24"></i>FG</span>
+        <span><i class="swatch" style="background:#f59e0b"></i>Mesh link</span>
+      </div>
+      <p class="caption">Dashed circle = radio range of node 0. Encoding matches docs/mockups network-view legend.</p>
+    </section>
+  </div>
+  <script type="module">
+    import { loadSummary, drawTopology } from "./shared.js";
+    const basic = (await loadSummary()).runs["basic-mesh"];
+    drawTopology(document.getElementById("chart-topology"), basic, { title: "basic-mesh topology" });
+  </script>
+</body>
+</html>

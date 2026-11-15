@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>05 — Delivery Latency</title>
+  <link rel="stylesheet" href="shared.css" />
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>05 · Delivery latency</h1>
+        <p class="subtitle">Per-receiver latency from origin TX to local deliver (message_id join).</p>
+      </div>
+      <div class="status"><span class="status-dot"></span><span>basic-mesh + oms-sa-mesh</span></div>
+    </header>
+    <nav class="toc">
+      <a href="index.html">Full report</a>
+      <a href="01-overview.html">01 Overview</a>
+      <a href="02-topology.html">02 Topology</a>
+      <a href="03-traffic-timeline.html">03 Traffic</a>
+      <a href="04-packet-distribution.html">04 Packets</a>
+      <a class="active" href="05-delivery.html">05 Delivery</a>
+      <a href="06-range-sensitivity.html">06 Range</a>
+      <a href="07-oms-sa.html">07 OMS SA</a>
+      <a href="08-scenario-compare.html">08 Compare</a>
+    </nav>
+    <div class="two-col">
+      <section class="panel">
+        <h2>basic-mesh text latency</h2>
+        <p class="desc">Two receivers (3, 5). hop_delay=1 ms → latencies cluster at 2–3 ms along the ring.</p>
+        <div class="chart-wrap" id="chart-basic" style="min-height:320px"></div>
+        <p class="caption" id="cap-basic"></p>
+      </section>
+      <section class="panel">
+        <h2>oms-sa-mesh latency</h2>
+        <p class="desc">119 delivers across status/position rounds — multi-source FG multicast.</p>
+        <div class="chart-wrap" id="chart-oms" style="min-height:320px"></div>
+        <p class="caption" id="cap-oms"></p>
+      </section>
+    </div>
+    <section class="panel">
+      <h2>Latency by receiver (oms-sa)</h2>
+      <p class="desc">Mean latency per node — proxy for hop distance from each publisher set.</p>
+      <div class="chart-wrap" id="chart-by-node" style="min-height:300px"></div>
+    </section>
+  </div>
+  <script type="module">
+    import { loadSummary, drawHistogram, drawBars } from "./shared.js";
+    const s = await loadSummary();
+    const basic = s.runs["basic-mesh"];
+    const oms = s.runs["oms-sa-mesh"];
+    const bl = basic.latencies.map(d=>d.latency_ms);
+    const ol = oms.latencies.map(d=>d.latency_ms);
+    drawHistogram(document.getElementById("chart-basic"), bl, {
+      xLabel:"Latency (ms)", yLabel:"Count", title:"basic-mesh delivery latency", bins:6, color:"#00ff88"
+    });
+    document.getElementById("cap-basic").textContent =
+      `n=${bl.length} · min ${Math.min(...bl)} · max ${Math.max(...bl)} ms · receivers [${basic.unique_receivers}]`;
+    drawHistogram(document.getElementById("chart-oms"), ol, {
+      xLabel:"Latency (ms)", yLabel:"Count", title:"oms-sa-mesh delivery latency", bins:12, color:"#fb923c"
+    });
+    const mean = ol.reduce((a,b)=>a+b,0)/ol.length;
+    document.getElementById("cap-oms").textContent =
+      `n=${ol.length} · mean ${mean.toFixed(2)} ms · min ${Math.min(...ol)} · max ${Math.max(...ol)} ms`;
+
+    const byNode = {};
+    for (const d of oms.latencies) {
+      (byNode[d.receiver] ||= []).push(d.latency_ms);
+    }
+    drawBars(document.getElementById("chart-by-node"),
+      Object.entries(byNode).map(([label, arr]) => ({
+        label: `n${label}`,
+        value: +(arr.reduce((a,b)=>a+b,0)/arr.length).toFixed(2),
+        color: "#2dd4bf",
+      })),
+      { xLabel:"Receiver node", yLabel:"Mean latency (ms)", title:"Mean delivery latency by receiver" });
+  </script>
+</body>
+</html>

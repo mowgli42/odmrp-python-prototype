@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>06 — Range Sensitivity</title>
+  <link rel="stylesheet" href="shared.css" />
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>06 · Range sensitivity</h1>
+        <p class="subtitle">LOS-calc “Connectivity vs Communication Range” adapted to ODMRP basic-mesh.</p>
+      </div>
+      <div class="status"><span class="status-dot"></span><span>sweep 60–240</span></div>
+    </header>
+    <nav class="toc">
+      <a href="index.html">Full report</a>
+      <a href="01-overview.html">01 Overview</a>
+      <a href="02-topology.html">02 Topology</a>
+      <a href="03-traffic-timeline.html">03 Traffic</a>
+      <a href="04-packet-distribution.html">04 Packets</a>
+      <a href="05-delivery.html">05 Delivery</a>
+      <a class="active" href="06-range-sensitivity.html">06 Range</a>
+      <a href="07-oms-sa.html">07 OMS SA</a>
+      <a href="08-scenario-compare.html">08 Compare</a>
+    </nav>
+    <section class="panel">
+      <h2>Connectivity vs radio range</h2>
+      <p class="desc">Each point reloads basic-mesh, overrides topology range, and runs to script horizon. Delivery success = 1 when expect receivers {3,5} both deliver.</p>
+      <div class="chart-wrap" id="chart-range" style="min-height:400px"></div>
+      <div class="legend">
+        <span><i class="swatch" style="background:#00ff88"></i>Neighbor links</span>
+        <span><i class="swatch" style="background:#fb923c"></i>Delivery success</span>
+        <span><i class="swatch" style="background:#60a5fa"></i>Graph density (right)</span>
+      </div>
+      <div class="metrics-grid" style="margin-top:14px" id="range-table"></div>
+      <p class="caption">Knee around range 140: the classic 6-node ring becomes connected enough for FG {1,3} and deliveries to 3 &amp; 5. Default scenario range 130 is intentionally tight.</p>
+    </section>
+  </div>
+  <script type="module">
+    import { loadSummary, drawMultiLine } from "./shared.js";
+    const rs = (await loadSummary()).range_sensitivity_basic_mesh;
+    drawMultiLine(document.getElementById("chart-range"), [
+      { name:"links", color:"#00ff88", points: rs.map(d=>({x:d.range,y:d.links})) },
+      { name:"success", color:"#fb923c", points: rs.map(d=>({x:d.range,y:d.delivery_success})) },
+      { name:"density", color:"#60a5fa", secondary:true, points: rs.map(d=>({x:d.range,y:d.graph_density})) },
+    ], { xLabel:"Radio range", yLabel:"Links / success", y2:"Graph density", title:"basic-mesh range sweep" });
+    document.getElementById("range-table").innerHTML = [
+      ["Low range (≤120)", rs.filter(d=>d.range<=120)],
+      ["Operating band (140–200)", rs.filter(d=>d.range>=140 && d.range<=200)],
+      ["High range (≥220)", rs.filter(d=>d.range>=220)],
+    ].map(([title, rows]) => {
+      const last = rows[rows.length-1] || {};
+      return `<div class="metrics-panel"><h3>${title}</h3>
+        <div class="metric-item"><span class="metric-label">Links (max)</span><span class="metric-value">${Math.max(0,...rows.map(r=>r.links))}</span></div>
+        <div class="metric-item"><span class="metric-label">Delivery success</span><span class="metric-value">${last.delivery_success ?? "—"}</span></div>
+        <div class="metric-item"><span class="metric-label">FG count</span><span class="metric-value">${last.fg_count ?? "—"}</span></div>
+        <div class="metric-item"><span class="metric-label">Drops</span><span class="metric-value">${last.drops ?? "—"}</span></div>
+      </div>`;
+    }).join("");
+  </script>
+</body>
+</html>

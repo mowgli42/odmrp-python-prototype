@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ODMRP Run Report — Plot Mockups</title>
+  <link rel="stylesheet" href="shared.css" />
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>ODMRP Run Report Plots</h1>
+        <p class="subtitle">Mockup figures generated from headless scenario traces — layout patterns adapted from LOS-calc_ADS-B (metrics grid, range sensitivity, D3 graph, distribution charts).</p>
+      </div>
+      <div class="status"><span class="status-dot"></span><span>Trace-backed mockups · t ≤ 46 s</span></div>
+    </header>
+
+    <nav class="toc">
+      <a class="active" href="index.html">Full report</a>
+      <a href="01-overview.html">01 Overview</a>
+      <a href="02-topology.html">02 Topology</a>
+      <a href="03-traffic-timeline.html">03 Traffic</a>
+      <a href="04-packet-distribution.html">04 Packets</a>
+      <a href="05-delivery.html">05 Delivery</a>
+      <a href="06-range-sensitivity.html">06 Range</a>
+      <a href="07-oms-sa.html">07 OMS SA</a>
+      <a href="08-scenario-compare.html">08 Compare</a>
+    </nav>
+
+    <section class="panel" id="overview">
+      <h2>Run overview — basic-mesh</h2>
+      <p class="desc">KPI strip + three metric panels mirroring LOS-calc’s Coverage / Connectivity / Geographic grid, mapped onto ODMRP mesh health, traffic, and soft-state.</p>
+      <div class="kpi-row" id="kpi-row"></div>
+      <div class="metrics-grid" id="metrics-grid"></div>
+      <p class="caption">Source: docs/report-plots/data/basic-mesh.jsonl · scenario seed 42 · radio range 130</p>
+    </section>
+
+    <section class="panel" id="topology">
+      <h2>Topology &amp; forwarding mesh</h2>
+      <p class="desc">Fixed-position unit-disk graph (simulator owns coordinates — same rationale as ADR-007). Amber edges highlight FG-adjacent mesh links; green rings = group members; blue square = source. Pattern: LOS-calc D3 connection graph, without force layout.</p>
+      <div class="chart-wrap tall" id="chart-topology"></div>
+      <div class="legend">
+        <span><i class="swatch" style="background:#3b82f6"></i>Source</span>
+        <span><i class="swatch ring"></i>Member</span>
+        <span><i class="swatch circle" style="background:#fbbf24"></i>FG halo</span>
+        <span><i class="swatch" style="background:#f59e0b"></i>Mesh / FG link</span>
+        <span><i class="swatch" style="background:#3a4546"></i>Radio neighbor</span>
+      </div>
+      <p class="caption">Source: basic-mesh positions + inferred links at range 130 · FG nodes seen {1,3}</p>
+    </section>
+
+    <div class="two-col">
+      <section class="panel" id="traffic">
+        <h2>Traffic timeline</h2>
+        <p class="desc">Per-second stacked event rates from the JSONL trace — analogous to LOS-calc’s live refresh panels, but time-series for a single run.</p>
+        <div class="chart-wrap" id="chart-traffic"></div>
+        <div class="legend">
+          <span><i class="swatch" style="background:#a78bfa"></i>tx</span>
+          <span><i class="swatch" style="background:#60a5fa"></i>rx</span>
+          <span><i class="swatch" style="background:#f87171"></i>drop</span>
+          <span><i class="swatch" style="background:#00ff88"></i>deliver</span>
+        </div>
+      </section>
+      <section class="panel" id="packets">
+        <h2>Packet &amp; drop distribution</h2>
+        <p class="desc">LOS-style distribution bars for control/data wire kinds and drop reasons.</p>
+        <div class="chart-wrap" id="chart-packets"></div>
+        <div class="chart-wrap" id="chart-drops" style="margin-top:12px;min-height:220px"></div>
+      </section>
+    </div>
+
+    <section class="panel" id="delivery">
+      <h2>Delivery latency</h2>
+      <p class="desc">End-to-end latency from first origin TX (message_id) to each local deliver — hop_delay 1 ms dominates on basic-mesh.</p>
+      <div class="chart-wrap" id="chart-latency"></div>
+      <p class="caption" id="latency-caption"></p>
+    </section>
+
+    <section class="panel" id="range">
+      <h2>Range sensitivity (basic-mesh)</h2>
+      <p class="desc">Direct port of LOS-calc’s “Connectivity vs Communication Range” idea: re-run the scenario while sweeping radio range; plot neighbor links + density and whether expected receivers {3,5} are reached.</p>
+      <div class="chart-wrap" id="chart-range" style="min-height:360px"></div>
+      <div class="legend">
+        <span><i class="swatch" style="background:#00ff88"></i>Neighbor links</span>
+        <span><i class="swatch" style="background:#fb923c"></i>Delivery success (0–1)</span>
+        <span><i class="swatch" style="background:#60a5fa"></i>Graph density (right axis)</span>
+      </div>
+      <p class="caption">Knee: connectivity appears at range ≈ 140 (scenario default 130 is just below the successful ring; 140 restores deliveries to nodes 3 and 5).</p>
+    </section>
+
+    <section class="panel" id="oms">
+      <h2>OMS SA health — oms-sa-mesh</h2>
+      <p class="desc">Panels mapped from <code>GET /api/oms-sa/metrics</code>: offer load, amplification, JQ vs pure DATA, drop mix, status/position delivers.</p>
+      <div class="metrics-grid" id="oms-metrics"></div>
+      <div class="two-col" style="margin-top:14px">
+        <div class="chart-wrap" id="chart-oms-traffic"></div>
+        <div class="chart-wrap" id="chart-oms-app"></div>
+      </div>
+      <p class="caption">Source: oms-sa-mesh.jsonl · 5 publishers · status 20 s / position 5 s · ADR-008 pure DATA after mesh_established</p>
+    </section>
+
+    <section class="panel" id="compare">
+      <h2>Cross-scenario comparison</h2>
+      <p class="desc">Same KPI vocabulary across basic / markov / overlay / oms-sa / dynamic runs — useful as a report appendix when picking a demo scenario.</p>
+      <div class="chart-wrap" id="chart-compare" style="min-height:360px"></div>
+      <p class="caption">Source: docs/report-plots/data/*.jsonl aggregated by aggregate.py</p>
+    </section>
+
+    <footer class="note">Mockups only — not wired into the Svelte UI yet. Intended as the visual target for a post-run report exporter.</footer>
+  </div>
+
+  <script type="module">
+    import {
+      loadSummary, drawBars, drawMultiLine, drawStackedArea, drawTopology, drawHistogram, setText
+    } from "./shared.js";
+
+    const summary = await loadSummary();
+    const basic = summary.runs["basic-mesh"];
+    const oms = summary.runs["oms-sa-mesh"];
+    const omsM = summary.oms_sa_metrics;
+
+    const kpi = [
+      ["Events", basic.event_count],
+      ["Deliveries", basic.deliver_total],
+      ["Drops", basic.drop_total],
+      ["FG nodes", basic.fg_nodes_seen.join(",") || "—"],
+      ["Density", basic.graph_density],
+    ];
+    document.getElementById("kpi-row").innerHTML = kpi.map(([k,v]) =>
+      `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+
+    const panels = [
+      ["Mesh health", [
+        ["Nodes", Object.keys(basic.positions).length],
+        ["Links", basic.links.length],
+        ["Members", basic.member_nodes_seen.join(",") || "—"],
+        ["FG set", basic.fg_nodes_seen.join(",") || "—"],
+        ["Avg degree", basic.avg_degree],
+        ["Graph density", basic.graph_density],
+      ]],
+      ["Traffic", [
+        ["Join Query TX", basic.jq_tx],
+        ["Join Reply TX", basic.jr_tx],
+        ["DATA TX", basic.data_tx],
+        ["RX events", basic.kinds.rx || 0],
+        ["Messages", basic.message_count],
+        ["Amplification", basic.tx_amplification_per_message],
+      ]],
+      ["Soft-state / outcomes", [
+        ["Dup drops", basic.drops.duplicate || 0],
+        ["!FG drops", basic.drops.not_fg || 0],
+        ["Delivered", basic.deliver_total],
+        ["Receivers", (basic.unique_receivers || []).join(",") || "—"],
+        ["t max (s)", basic.tmax],
+        ["Radio range", basic.radio_range],
+      ]],
+    ];
+    document.getElementById("metrics-grid").innerHTML = panels.map(([title, rows]) =>
+      `<div class="metrics-panel"><h3>${title}</h3>${rows.map(([l,v]) =>
+        `<div class="metric-item"><span class="metric-label">${l}</span><span class="metric-value">${v}</span></div>`).join("")}</div>`
+    ).join("");
+
+    drawTopology(document.getElementById("chart-topology"), basic, {
+      title: "basic-mesh topology at range 130 (positions from scenario)",
+    });
+
+    const keys = ["tx", "rx", "drop", "deliver"];
+    const rows = basic.series.tx.map((_, i) => ({
+      t: i,
+      tx: basic.series.tx[i],
+      rx: basic.series.rx[i],
+      drop: basic.series.drop[i],
+      deliver: basic.series.deliver[i],
+    }));
+    drawStackedArea(document.getElementById("chart-traffic"), keys, rows, {
+      tx: "#a78bfa", rx: "#60a5fa", drop: "#f87171", deliver: "#00ff88",
+    }, { xLabel: "Sim time (s)", yLabel: "Events / s", title: "Event rate by kind" });
+
+    drawBars(document.getElementById("chart-packets"),
+      Object.entries(basic.packet_tx_by_kind).map(([label, value]) => ({
+        label, value,
+        color: label === "JOIN_QUERY" ? "#a78bfa" : label === "JOIN_REPLY" ? "#2dd4bf" : "#fb923c",
+      })),
+      { xLabel: "Packet kind", yLabel: "TX count", title: "TX by wire kind (basic-mesh)" });
+
+    drawBars(document.getElementById("chart-drops"),
+      Object.entries(basic.drops).map(([label, value]) => ({ label, value, color: "#f87171" })),
+      { xLabel: "Drop reason", yLabel: "Count", title: "Drops by reason" });
+
+    const lats = basic.latencies.map((d) => d.latency_ms);
+    drawHistogram(document.getElementById("chart-latency"), lats, {
+      xLabel: "Delivery latency (ms)", yLabel: "Receivers", title: "Latency histogram — basic-mesh text", bins: 8,
+    });
+    document.getElementById("latency-caption").textContent =
+      `n=${lats.length} · min ${Math.min(...lats)} ms · max ${Math.max(...lats)} ms · receivers ${basic.unique_receivers}`;
+
+    const rs = summary.range_sensitivity_basic_mesh;
+    drawMultiLine(document.getElementById("chart-range"), [
+      { name: "links", color: "#00ff88", points: rs.map((d) => ({ x: d.range, y: d.links })) },
+      { name: "success", color: "#fb923c", points: rs.map((d) => ({ x: d.range, y: d.delivery_success })) },
+      { name: "density", color: "#60a5fa", secondary: true, points: rs.map((d) => ({ x: d.range, y: d.graph_density })) },
+    ], {
+      xLabel: "Radio range (sim units)", yLabel: "Links / success", y2: "Graph density",
+      title: "Connectivity vs radio range — basic-mesh sweep",
+    });
+
+    document.getElementById("oms-metrics").innerHTML = [
+      ["Offer / load", [
+        ["Active publishers", (omsM.active_nodes || []).join(",")],
+        ["Offer (msgs/s)", omsM.offer_msgs_per_s],
+        ["JQ TX", omsM.jq_tx],
+        ["DATA TX", omsM.data_tx],
+        ["Amplification", omsM.tx_amplification_data_per_originate],
+      ]],
+      ["Drops", [
+        ["Duplicate", omsM.dup_drops],
+        ["Not FG", omsM.not_fg_drops],
+        ["Drop total", oms.drop_total],
+        ["TX total", oms.kinds.tx],
+        ["RX total", oms.kinds.rx],
+      ]],
+      ["Delivery", [
+        ["oms_status delivers", omsM.delivers_oms_status],
+        ["oms_position delivers", omsM.delivers_oms_position],
+        ["Expected peer pairs", omsM.expected_peer_pairs],
+        ["FG seen", oms.fg_nodes_seen.join(",")],
+        ["Events", oms.event_count],
+      ]],
+    ].map(([title, rows]) =>
+      `<div class="metrics-panel"><h3>${title}</h3>${rows.map(([l,v]) =>
+        `<div class="metric-item"><span class="metric-label">${l}</span><span class="metric-value">${v}</span></div>`).join("")}</div>`
+    ).join("");
+
+    drawBars(document.getElementById("chart-oms-traffic"), [
+      { label: "JQ", value: oms.jq_tx, color: "#a78bfa" },
+      { label: "JR", value: oms.jr_tx, color: "#2dd4bf" },
+      { label: "DATA", value: oms.data_tx, color: "#fb923c" },
+      { label: "dup", value: oms.drops.duplicate || 0, color: "#f87171" },
+      { label: "!fg", value: oms.drops.not_fg || 0, color: "#fb7185" },
+    ], { xLabel: "Kind", yLabel: "Count", title: "OMS SA wire mix (oms-sa-mesh)" });
+
+    drawBars(document.getElementById("chart-oms-app"),
+      Object.entries(oms.delivers_by_app).map(([label, value]) => ({
+        label: label.replace("oms_", ""), value, color: label.includes("position") ? "#fb923c" : "#00ff88",
+      })),
+      { xLabel: "App kind", yLabel: "Local delivers", title: "Application delivers" });
+
+    const cmp = summary.comparison;
+    const scenarios = cmp.scenarios;
+    // grouped bars via multi series as separate charts — flatten to labeled bars
+    const compareItems = scenarios.flatMap((s) => [
+      { label: `${s}\nEVT`, value: cmp.event_counts[s], color: "#60a5fa" },
+    ]);
+    // Better: three metric groups as multi-line categorical — use simple multi bars for events/delivers/drops
+    drawBars(document.getElementById("chart-compare"),
+      scenarios.map((s) => ({ label: s.replace("-mesh", ""), value: cmp.event_counts[s], color: "#60a5fa" })),
+      { xLabel: "Scenario", yLabel: "Trace events", title: "Event volume by scenario" });
+  </script>
+</body>
+</html>

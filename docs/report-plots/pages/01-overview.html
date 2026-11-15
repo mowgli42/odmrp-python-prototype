@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 — Run Overview</title>
+  <link rel="stylesheet" href="shared.css" />
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>01 · Run overview KPIs</h1>
+        <p class="subtitle">LOS-calc metrics-grid pattern applied to a basic-mesh ODMRP run.</p>
+      </div>
+      <div class="status"><span class="status-dot"></span><span>basic-mesh.jsonl</span></div>
+    </header>
+    <nav class="toc">
+      <a href="index.html">Full report</a>
+      <a class="active" href="01-overview.html">01 Overview</a>
+      <a href="02-topology.html">02 Topology</a>
+      <a href="03-traffic-timeline.html">03 Traffic</a>
+      <a href="04-packet-distribution.html">04 Packets</a>
+      <a href="05-delivery.html">05 Delivery</a>
+      <a href="06-range-sensitivity.html">06 Range</a>
+      <a href="07-oms-sa.html">07 OMS SA</a>
+      <a href="08-scenario-compare.html">08 Compare</a>
+    </nav>
+    <section class="panel">
+      <h2>basic-mesh at t ≤ 46 s</h2>
+      <p class="desc">One composition for the report cover figure: headline KPIs plus Mesh / Traffic / Outcomes panels.</p>
+      <div class="kpi-row" id="kpi-row"></div>
+      <div class="metrics-grid" id="metrics-grid"></div>
+      <p class="caption">Source: headless <code>python -m odmrp_sim.cli basic-mesh</code> · seed 42 · range 130</p>
+    </section>
+  </div>
+  <script type="module">
+    import { loadSummary } from "./shared.js";
+    const basic = (await loadSummary()).runs["basic-mesh"];
+    document.getElementById("kpi-row").innerHTML = [
+      ["Events", basic.event_count], ["Deliveries", basic.deliver_total], ["Drops", basic.drop_total],
+      ["FG", basic.fg_nodes_seen.join(",")], ["Density", basic.graph_density],
+    ].map(([k,v]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+    document.getElementById("metrics-grid").innerHTML = [
+      ["Mesh health", [["Nodes", Object.keys(basic.positions).length],["Links", basic.links.length],["Members", basic.member_nodes_seen.join(",")],["FG set", basic.fg_nodes_seen.join(",")],["Avg degree", basic.avg_degree],["Graph density", basic.graph_density]]],
+      ["Traffic", [["JQ TX", basic.jq_tx],["JR TX", basic.jr_tx],["DATA TX", basic.data_tx],["RX", basic.kinds.rx||0],["Messages", basic.message_count],["Amplification", basic.tx_amplification_per_message]]],
+      ["Outcomes", [["Dup drops", basic.drops.duplicate||0],["!FG drops", basic.drops.not_fg||0],["Delivered", basic.deliver_total],["Receivers", basic.unique_receivers.join(",")],["t max", basic.tmax],["Range", basic.radio_range]]],
+    ].map(([t,rows]) => `<div class="metrics-panel"><h3>${t}</h3>${rows.map(([l,v])=>`<div class="metric-item"><span class="metric-label">${l}</span><span class="metric-value">${v}</span></div>`).join("")}</div>`).join("");
+  </script>
+</body>
+</html>

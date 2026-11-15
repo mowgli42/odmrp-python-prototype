@@ -2,6 +2,8 @@
 
 Wireframes for the Svelte frontend (Phase 5 beads `odmrp-2q8` … `odmrp-5y1`). They are deliberately low-fidelity: layout, information architecture and data bindings are normative; colours and typography are placeholders. Every value shown comes from the basic-mesh fixture at `t = 4.25 s` (see `../sequences/01-mesh-formation.md`), so the screens can be compared with the trace when the UI is built.
 
+**Related:** post-run **report plot mockups** (D3 figures from JSONL traces, LOS-calc_ADS-B layout patterns) live in [`../report-plots/`](../report-plots/).
+
 | # | Screen | File | Primary bead |
 |---|---|---|---|
 | 1 | Network view (main screen) | `01-network-view.svg` | `odmrp-ey7`, `odmrp-g22`, `odmrp-huq` |

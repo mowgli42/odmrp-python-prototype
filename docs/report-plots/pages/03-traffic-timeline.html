@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>03 — Traffic Timeline</title>
+  <link rel="stylesheet" href="shared.css" />
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>03 · Traffic timeline</h1>
+        <p class="subtitle">Stacked per-second event rates from the JSONL trace.</p>
+      </div>
+      <div class="status"><span class="status-dot"></span><span>basic-mesh</span></div>
+    </header>
+    <nav class="toc">
+      <a href="index.html">Full report</a>
+      <a href="01-overview.html">01 Overview</a>
+      <a href="02-topology.html">02 Topology</a>
+      <a class="active" href="03-traffic-timeline.html">03 Traffic</a>
+      <a href="04-packet-distribution.html">04 Packets</a>
+      <a href="05-delivery.html">05 Delivery</a>
+      <a href="06-range-sensitivity.html">06 Range</a>
+      <a href="07-oms-sa.html">07 OMS SA</a>
+      <a href="08-scenario-compare.html">08 Compare</a>
+    </nav>
+    <section class="panel">
+      <h2>tx / rx / drop / deliver over sim time</h2>
+      <p class="desc">Join Query bursts near scripted text injects; duplicate drops trail each flood. Deliver spikes mark receiver arrivals.</p>
+      <div class="chart-wrap" id="chart-traffic" style="min-height:380px"></div>
+      <div class="legend">
+        <span><i class="swatch" style="background:#a78bfa"></i>tx</span>
+        <span><i class="swatch" style="background:#60a5fa"></i>rx</span>
+        <span><i class="swatch" style="background:#f87171"></i>drop</span>
+        <span><i class="swatch" style="background:#00ff88"></i>deliver</span>
+      </div>
+      <div class="chart-wrap" id="chart-fg" style="margin-top:14px;min-height:240px"></div>
+      <p class="caption">Lower chart: FG member count soft-state series (set events with forward-fill).</p>
+    </section>
+  </div>
+  <script type="module">
+    import { loadSummary, drawStackedArea, drawMultiLine } from "./shared.js";
+    const basic = (await loadSummary()).runs["basic-mesh"];
+    const keys = ["tx","rx","drop","deliver"];
+    const rows = basic.series.tx.map((_,i)=>({
+      t:i, tx:basic.series.tx[i], rx:basic.series.rx[i], drop:basic.series.drop[i], deliver:basic.series.deliver[i]
+    }));
+    drawStackedArea(document.getElementById("chart-traffic"), keys, rows, {
+      tx:"#a78bfa", rx:"#60a5fa", drop:"#f87171", deliver:"#00ff88"
+    }, { xLabel:"Sim time (s)", yLabel:"Events / s", title:"Event rate by kind" });
+    drawMultiLine(document.getElementById("chart-fg"), [{
+      name:"fg", color:"#fbbf24",
+      points: basic.series.fg_count.map((y,x)=>({x,y}))
+    }], { xLabel:"Sim time (s)", yLabel:"FG nodes", title:"Forwarding Group size over time" });
+  </script>
+</body>
+</html>

@@ -1,0 +1,3445 @@
+{
+  "generated_for": "ODMRP run report plot mockups",
+  "layout_inspiration": "LOS-calc_ADS-B (metrics grid, range sensitivity, D3 force graph, distribution bars)",
+  "runs": {
+    "basic-mesh": {
+      "scenario": "basic-mesh",
+      "radio_range": 130.0,
+      "tmax": 46.0,
+      "event_count": 97,
+      "kinds": {
+        "sim": 3,
+        "topology": 12,
+        "state.member": 2,
+        "tx": 15,
+        "rx": 30,
+        "state.route": 15,
+        "drop": 14,
+        "deliver": 2,
+        "state.fg": 4
+      },
+      "packet_tx_by_kind": {
+        "JOIN_QUERY": 12,
+        "JOIN_REPLY": 3
+      },
+      "jq_tx": 12,
+      "jr_tx": 3,
+      "data_tx": 0,
+      "drops": {
+        "duplicate": 14
+      },
+      "drop_total": 14,
+      "delivers_by_app": {
+        "text": 2
+      },
+      "deliver_total": 2,
+      "fg_nodes_seen": [
+        1,
+        3
+      ],
+      "member_nodes_seen": [
+        3,
+        5
+      ],
+      "positions": {
+        "0": {
+          "x": 100.0,
+          "y": 200.0
+        },
+        "1": {
+          "x": 200.0,
+          "y": 120.0
+        },
+        "2": {
+          "x": 200.0,
+          "y": 280.0
+        },
+        "3": {
+          "x": 300.0,
+          "y": 120.0
+        },
+        "4": {
+          "x": 300.0,
+          "y": 280.0
+        },
+        "5": {
+          "x": 400.0,
+          "y": 200.0
+        }
+      },
+      "links": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "node_degree": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "avg_degree": 2.0,
+      "graph_density": 0.4,
+      "series": {
+        "tx": [
+          0,
+          9,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rx": [
+          0,
+          18,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "drop": [
+          0,
+          7,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "deliver": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state.fg": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fg_count": [
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "bucket_seconds": 1.0,
+      "latencies": [
+        {
+          "message_id": "a98e131c",
+          "receiver": 3,
+          "latency_ms": 2.0,
+          "group": "demo",
+          "app_kind": "text",
+          "t_deliver": 1.0019999999999998
+        },
+        {
+          "message_id": "a98e131c",
+          "receiver": 5,
+          "latency_ms": 3.0,
+          "group": "demo",
+          "app_kind": "text",
+          "t_deliver": 1.0029999999999997
+        }
+      ],
+      "hop_count_tx": {
+        "0": 5,
+        "1": 4,
+        "2": 4,
+        "3": 2
+      },
+      "tx_amplification_per_message": 0.0,
+      "message_count": 1,
+      "unique_receivers": [
+        3,
+        5
+      ]
+    },
+    "markov-mesh": {
+      "scenario": "markov-mesh",
+      "radio_range": 130.0,
+      "tmax": 46.0,
+      "event_count": 308,
+      "kinds": {
+        "sim": 4,
+        "topology": 106,
+        "state.member": 2,
+        "tx": 40,
+        "rx": 78,
+        "state.route": 27,
+        "drop": 38,
+        "deliver": 7,
+        "state.fg": 6
+      },
+      "packet_tx_by_kind": {
+        "JOIN_QUERY": 27,
+        "JOIN_REPLY": 5,
+        "DATA": 8
+      },
+      "jq_tx": 27,
+      "jr_tx": 5,
+      "data_tx": 8,
+      "drops": {
+        "duplicate": 35,
+        "not_fg": 3
+      },
+      "drop_total": 38,
+      "delivers_by_app": {
+        "text": 7
+      },
+      "deliver_total": 7,
+      "fg_nodes_seen": [
+        1,
+        3
+      ],
+      "member_nodes_seen": [
+        3,
+        5
+      ],
+      "positions": {
+        "0": {
+          "x": 100.0,
+          "y": 200.0
+        },
+        "1": {
+          "x": 200.0,
+          "y": 120.0
+        },
+        "2": {
+          "x": 200.0,
+          "y": 280.0
+        },
+        "3": {
+          "x": 300.0,
+          "y": 120.0
+        },
+        "4": {
+          "x": 300.0,
+          "y": 280.0
+        },
+        "5": {
+          "x": 400.0,
+          "y": 200.0
+        }
+      },
+      "links": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "node_degree": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "avg_degree": 2.0,
+      "graph_density": 0.4,
+      "series": {
+        "tx": [
+          0,
+          9,
+          0,
+          0,
+          3,
+          3,
+          0,
+          6,
+          0,
+          0,
+          3,
+          0,
+          0,
+          8,
+          0,
+          2,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rx": [
+          0,
+          18,
+          0,
+          0,
+          4,
+          6,
+          0,
+          12,
+          0,
+          0,
+          6,
+          0,
+          0,
+          16,
+          0,
+          4,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "drop": [
+          0,
+          7,
+          0,
+          0,
+          2,
+          3,
+          0,
+          7,
+          0,
+          0,
+          3,
+          0,
+          0,
+          7,
+          0,
+          2,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "deliver": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state.fg": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fg_count": [
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "bucket_seconds": 1.0,
+      "latencies": [
+        {
+          "message_id": "e7bef2ed",
+          "receiver": 3,
+          "latency_ms": 2.0,
+          "group": "demo",
+          "app_kind": "text",
+          "t_deliver": 1.0019999999999998
+        },
+        {
+          "message_id": "e7bef2ed",
+          "receiver": 5,
+          "latency_ms": 3.0,
+          "group": "demo",
+          "app_kind": "text",
+          "t_deliver": 1.0029999999999997
+        },
+        {
+          "message_id": "339dc644",
+          "receiver": 3,
+          "latency_ms": 2.0,
+          "group": "demo",
+          "app_kind": "text",
+          "t_deliver": 5.002000000000001
+        },
+        {
+          "message_id": "339dc644",
+          "receiver": 5,
+          "latency_ms": 3.0,
+          "group": "demo",
+          "app_kind": "text",
+          "t_deliver": 5.003000000000001
+        },
+        {
+          "message_id": "ff060219",
+          "receiver": 3,
+          "latency_ms": 2.0,
+          "group": "demo",
+          "app_kind": "text",
+          "t_deliver": 10.001999999999999
+        },
+        {
+          "message_id": "ff060219",
+          "receiver": 5,
+          "latency_ms": 3.0,
+          "group": "demo",
+          "app_kind": "text",
+          "t_deliver": 10.002999999999998
+        },
+        {
+          "message_id": "33658535",
+          "receiver": 3,
+          "latency_ms": 2.0,
+          "group": "demo",
+          "app_kind": "text",
+          "t_deliver": 15.001999999999999
+        }
+      ],
+      "hop_count_tx": {
+        "0": 13,
+        "1": 12,
+        "2": 11,
+        "3": 4
+      },
+      "tx_amplification_per_message": 2.0,
+      "message_count": 4,
+      "unique_receivers": [
+        3,
+        5
+      ]
+    },
+    "overlay-mesh": {
+      "scenario": "overlay-mesh",
+      "radio_range": 130.0,
+      "tmax": 46.0,
+      "event_count": 117,
+      "kinds": {
+        "sim": 3,
+        "topology": 12,
+        "gateway": 2,
+        "overlay": 3,
+        "state.member": 2,
+        "tx": 15,
+        "rx": 39,
+        "state.route": 15,
+        "drop": 20,
+        "deliver": 2,
+        "state.fg": 4
+      },
+      "packet_tx_by_kind": {
+        "JOIN_QUERY": 12,
+        "JOIN_REPLY": 3
+      },
+      "jq_tx": 12,
+      "jr_tx": 3,
+      "data_tx": 0,
+      "drops": {
+        "duplicate": 20
+      },
+      "drop_total": 20,
+      "delivers_by_app": {
+        "text": 2
+      },
+      "deliver_total": 2,
+      "fg_nodes_seen": [
+        1,
+        3
+      ],
+      "member_nodes_seen": [
+        3,
+        5
+      ],
+      "positions": {
+        "0": {
+          "x": 100.0,
+          "y": 200.0
+        },
+        "1": {
+          "x": 200.0,
+          "y": 120.0
+        },
+        "2": {
+          "x": 200.0,
+          "y": 280.0
+        },
+        "3": {
+          "x": 300.0,
+          "y": 120.0
+        },
+        "4": {
+          "x": 300.0,
+          "y": 280.0
+        },
+        "5": {
+          "x": 400.0,
+          "y": 200.0
+        }
+      },
+      "links": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "node_degree": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "avg_degree": 2.0,
+      "graph_density": 0.4,
+      "series": {
+        "tx": [
+          0,
+          9,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rx": [
+          0,
+          24,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "drop": [
+          0,
+          10,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "deliver": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state.fg": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fg_count": [
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "bucket_seconds": 1.0,
+      "latencies": [
+        {
+          "message_id": "6d4e6b84",
+          "receiver": 3,
+          "latency_ms": 2.0,
+          "group": "demo",
+          "app_kind": "text",
+          "t_deliver": 1.0019999999999998
+        },
+        {
+          "message_id": "6d4e6b84",
+          "receiver": 5,
+          "latency_ms": 3.0,
+          "group": "demo",
+          "app_kind": "text",
+          "t_deliver": 1.0029999999999997
+        }
+      ],
+      "hop_count_tx": {
+        "0": 5,
+        "1": 4,
+        "2": 4,
+        "3": 2
+      },
+      "tx_amplification_per_message": 0.0,
+      "message_count": 1,
+      "unique_receivers": [
+        3,
+        5
+      ]
+    },
+    "oms-sa-mesh": {
+      "scenario": "oms-sa-mesh",
+      "radio_range": 130.0,
+      "tmax": 46.0,
+      "event_count": 1790,
+      "kinds": {
+        "sim": 3,
+        "topology": 12,
+        "gateway": 2,
+        "overlay": 3,
+        "state.member": 5,
+        "tx": 409,
+        "rx": 757,
+        "deliver": 119,
+        "state.route": 155,
+        "drop": 290,
+        "state.fg": 35
+      },
+      "packet_tx_by_kind": {
+        "JOIN_QUERY": 185,
+        "JOIN_REPLY": 116,
+        "DATA": 108
+      },
+      "jq_tx": 185,
+      "jr_tx": 116,
+      "data_tx": 108,
+      "drops": {
+        "duplicate": 275,
+        "not_fg": 15
+      },
+      "drop_total": 290,
+      "delivers_by_app": {
+        "oms_position": 90,
+        "oms_status": 29
+      },
+      "deliver_total": 119,
+      "fg_nodes_seen": [
+        0,
+        1,
+        3
+      ],
+      "member_nodes_seen": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "positions": {
+        "0": {
+          "x": 100.0,
+          "y": 200.0
+        },
+        "1": {
+          "x": 200.0,
+          "y": 120.0
+        },
+        "2": {
+          "x": 200.0,
+          "y": 280.0
+        },
+        "3": {
+          "x": 300.0,
+          "y": 120.0
+        },
+        "4": {
+          "x": 300.0,
+          "y": 280.0
+        },
+        "5": {
+          "x": 400.0,
+          "y": 200.0
+        }
+      },
+      "links": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "node_degree": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "avg_degree": 2.0,
+      "graph_density": 0.4,
+      "series": {
+        "tx": [
+          53,
+          7,
+          7,
+          50,
+          0,
+          17,
+          50,
+          0,
+          0,
+          0,
+          17,
+          0,
+          0,
+          50,
+          0,
+          9,
+          17,
+          0,
+          0,
+          0,
+          11,
+          5,
+          2,
+          17,
+          0,
+          5,
+          17,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          16,
+          0,
+          5,
+          16,
+          0,
+          1,
+          0,
+          6,
+          3,
+          2,
+          16,
+          0,
+          5,
+          0
+        ],
+        "rx": [
+          135,
+          18,
+          19,
+          127,
+          0,
+          45,
+          127,
+          0,
+          0,
+          0,
+          45,
+          0,
+          0,
+          127,
+          0,
+          6,
+          12,
+          0,
+          0,
+          0,
+          8,
+          4,
+          0,
+          12,
+          0,
+          4,
+          12,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          12,
+          0,
+          4,
+          12,
+          0,
+          0,
+          0,
+          6,
+          2,
+          0,
+          12,
+          0,
+          4,
+          0
+        ],
+        "drop": [
+          54,
+          10,
+          11,
+          50,
+          0,
+          25,
+          50,
+          0,
+          0,
+          0,
+          25,
+          0,
+          0,
+          50,
+          0,
+          1,
+          2,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          2,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "deliver": [
+          24,
+          8,
+          8,
+          0,
+          0,
+          20,
+          0,
+          0,
+          0,
+          0,
+          20,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          7,
+          3,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          6,
+          2,
+          0,
+          0,
+          0,
+          4,
+          0
+        ],
+        "state.fg": [
+          8,
+          0,
+          0,
+          8,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fg_count": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "bucket_seconds": 1.0,
+      "latencies": [
+        {
+          "message_id": "6321e412",
+          "receiver": 1,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 0.101
+        },
+        {
+          "message_id": "6321e412",
+          "receiver": 2,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 0.101
+        },
+        {
+          "message_id": "6321e412",
+          "receiver": 3,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 0.10200000000000001
+        },
+        {
+          "message_id": "6321e412",
+          "receiver": 5,
+          "latency_ms": 3.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 0.10300000000000001
+        },
+        {
+          "message_id": "d98080ad",
+          "receiver": 0,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 0.201
+        },
+        {
+          "message_id": "d98080ad",
+          "receiver": 3,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 0.201
+        },
+        {
+          "message_id": "d98080ad",
+          "receiver": 2,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 0.202
+        },
+        {
+          "message_id": "d98080ad",
+          "receiver": 5,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 0.202
+        },
+        {
+          "message_id": "377b82da",
+          "receiver": 0,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 0.301
+        },
+        {
+          "message_id": "377b82da",
+          "receiver": 3,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 0.301
+        },
+        {
+          "message_id": "377b82da",
+          "receiver": 1,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 0.302
+        },
+        {
+          "message_id": "377b82da",
+          "receiver": 5,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 0.302
+        },
+        {
+          "message_id": "8a1003d1",
+          "receiver": 0,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 0.401
+        },
+        {
+          "message_id": "8a1003d1",
+          "receiver": 1,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 0.401
+        },
+        {
+          "message_id": "8a1003d1",
+          "receiver": 5,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 0.401
+        },
+        {
+          "message_id": "8a1003d1",
+          "receiver": 2,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 0.402
+        },
+        {
+          "message_id": "5bf44d0d",
+          "receiver": 1,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 0.501
+        },
+        {
+          "message_id": "5bf44d0d",
+          "receiver": 2,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 0.501
+        },
+        {
+          "message_id": "5bf44d0d",
+          "receiver": 3,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 0.502
+        },
+        {
+          "message_id": "5bf44d0d",
+          "receiver": 5,
+          "latency_ms": 3.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 0.503
+        },
+        {
+          "message_id": "4b608739",
+          "receiver": 0,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 0.501
+        },
+        {
+          "message_id": "4b608739",
+          "receiver": 3,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 0.501
+        },
+        {
+          "message_id": "4b608739",
+          "receiver": 1,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 0.502
+        },
+        {
+          "message_id": "4b608739",
+          "receiver": 2,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 0.502
+        },
+        {
+          "message_id": "ecdcc15f",
+          "receiver": 0,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 1.001
+        },
+        {
+          "message_id": "ecdcc15f",
+          "receiver": 3,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 1.001
+        },
+        {
+          "message_id": "ecdcc15f",
+          "receiver": 2,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 1.0019999999999998
+        },
+        {
+          "message_id": "ecdcc15f",
+          "receiver": 5,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 1.0019999999999998
+        },
+        {
+          "message_id": "c5772c98",
+          "receiver": 0,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 1.501
+        },
+        {
+          "message_id": "c5772c98",
+          "receiver": 3,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 1.501
+        },
+        {
+          "message_id": "c5772c98",
+          "receiver": 1,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 1.5019999999999998
+        },
+        {
+          "message_id": "c5772c98",
+          "receiver": 5,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 1.5019999999999998
+        },
+        {
+          "message_id": "2c1e4ba8",
+          "receiver": 0,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 2.001
+        },
+        {
+          "message_id": "2c1e4ba8",
+          "receiver": 1,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 2.001
+        },
+        {
+          "message_id": "2c1e4ba8",
+          "receiver": 5,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 2.001
+        },
+        {
+          "message_id": "2c1e4ba8",
+          "receiver": 2,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 2.002
+        },
+        {
+          "message_id": "c4ba37ff",
+          "receiver": 0,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 2.501
+        },
+        {
+          "message_id": "c4ba37ff",
+          "receiver": 3,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 2.501
+        },
+        {
+          "message_id": "c4ba37ff",
+          "receiver": 1,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 2.502
+        },
+        {
+          "message_id": "c4ba37ff",
+          "receiver": 2,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 2.502
+        },
+        {
+          "message_id": "4cd4f1df",
+          "receiver": 1,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 5.101
+        },
+        {
+          "message_id": "4cd4f1df",
+          "receiver": 2,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 5.101
+        },
+        {
+          "message_id": "4cd4f1df",
+          "receiver": 3,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 5.102
+        },
+        {
+          "message_id": "4cd4f1df",
+          "receiver": 5,
+          "latency_ms": 3.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 5.103000000000001
+        },
+        {
+          "message_id": "b733dfac",
+          "receiver": 0,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 5.2010000000000005
+        },
+        {
+          "message_id": "b733dfac",
+          "receiver": 3,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 5.2010000000000005
+        },
+        {
+          "message_id": "b733dfac",
+          "receiver": 2,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 5.202000000000001
+        },
+        {
+          "message_id": "b733dfac",
+          "receiver": 5,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 5.202000000000001
+        },
+        {
+          "message_id": "c8a6a83b",
+          "receiver": 0,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 5.301
+        },
+        {
+          "message_id": "c8a6a83b",
+          "receiver": 3,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 5.301
+        },
+        {
+          "message_id": "c8a6a83b",
+          "receiver": 1,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 5.3020000000000005
+        },
+        {
+          "message_id": "c8a6a83b",
+          "receiver": 5,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 5.3020000000000005
+        },
+        {
+          "message_id": "bfd51300",
+          "receiver": 0,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 5.401000000000001
+        },
+        {
+          "message_id": "bfd51300",
+          "receiver": 1,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 5.401000000000001
+        },
+        {
+          "message_id": "bfd51300",
+          "receiver": 5,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 5.401000000000001
+        },
+        {
+          "message_id": "bfd51300",
+          "receiver": 2,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 5.402000000000001
+        },
+        {
+          "message_id": "25c319a1",
+          "receiver": 0,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 5.501
+        },
+        {
+          "message_id": "25c319a1",
+          "receiver": 3,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 5.501
+        },
+        {
+          "message_id": "25c319a1",
+          "receiver": 1,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 5.502000000000001
+        },
+        {
+          "message_id": "25c319a1",
+          "receiver": 2,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 5.502000000000001
+        },
+        {
+          "message_id": "82bb489a",
+          "receiver": 1,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 10.100999999999999
+        },
+        {
+          "message_id": "82bb489a",
+          "receiver": 2,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 10.100999999999999
+        },
+        {
+          "message_id": "82bb489a",
+          "receiver": 3,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 10.101999999999999
+        },
+        {
+          "message_id": "82bb489a",
+          "receiver": 5,
+          "latency_ms": 3.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 10.102999999999998
+        },
+        {
+          "message_id": "0d9c0eed",
+          "receiver": 0,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 10.200999999999999
+        },
+        {
+          "message_id": "0d9c0eed",
+          "receiver": 3,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 10.200999999999999
+        },
+        {
+          "message_id": "0d9c0eed",
+          "receiver": 2,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 10.201999999999998
+        },
+        {
+          "message_id": "0d9c0eed",
+          "receiver": 5,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 10.201999999999998
+        },
+        {
+          "message_id": "ffcf6f3a",
+          "receiver": 0,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 10.301
+        },
+        {
+          "message_id": "ffcf6f3a",
+          "receiver": 3,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 10.301
+        },
+        {
+          "message_id": "ffcf6f3a",
+          "receiver": 1,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 10.302
+        },
+        {
+          "message_id": "ffcf6f3a",
+          "receiver": 5,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 10.302
+        },
+        {
+          "message_id": "22f4a424",
+          "receiver": 0,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 10.401
+        },
+        {
+          "message_id": "22f4a424",
+          "receiver": 1,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 10.401
+        },
+        {
+          "message_id": "22f4a424",
+          "receiver": 5,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 10.401
+        },
+        {
+          "message_id": "22f4a424",
+          "receiver": 2,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 10.402
+        },
+        {
+          "message_id": "98c0806b",
+          "receiver": 0,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 10.501
+        },
+        {
+          "message_id": "98c0806b",
+          "receiver": 3,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 10.501
+        },
+        {
+          "message_id": "98c0806b",
+          "receiver": 1,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 10.501999999999999
+        },
+        {
+          "message_id": "98c0806b",
+          "receiver": 2,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 10.501999999999999
+        },
+        {
+          "message_id": "c832d919",
+          "receiver": 1,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 15.100999999999999
+        },
+        {
+          "message_id": "c832d919",
+          "receiver": 2,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 15.100999999999999
+        },
+        {
+          "message_id": "d9e189a6",
+          "receiver": 0,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 15.301
+        },
+        {
+          "message_id": "d9e189a6",
+          "receiver": 3,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 15.301
+        },
+        {
+          "message_id": "d9e189a6",
+          "receiver": 1,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 15.302
+        },
+        {
+          "message_id": "a1070d1c",
+          "receiver": 1,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 20.101000000000003
+        },
+        {
+          "message_id": "a1070d1c",
+          "receiver": 2,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 20.101000000000003
+        },
+        {
+          "message_id": "b43bb754",
+          "receiver": 0,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 20.301000000000002
+        },
+        {
+          "message_id": "b43bb754",
+          "receiver": 3,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 20.301000000000002
+        },
+        {
+          "message_id": "b43bb754",
+          "receiver": 1,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 20.302000000000003
+        },
+        {
+          "message_id": "c9b2bb10",
+          "receiver": 1,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 20.501
+        },
+        {
+          "message_id": "c9b2bb10",
+          "receiver": 2,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 20.501
+        },
+        {
+          "message_id": "913ad913",
+          "receiver": 0,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 21.501
+        },
+        {
+          "message_id": "913ad913",
+          "receiver": 3,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 21.501
+        },
+        {
+          "message_id": "913ad913",
+          "receiver": 1,
+          "latency_ms": 2.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 21.502000000000002
+        },
+        {
+          "message_id": "7cafe1ca",
+          "receiver": 1,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 25.101000000000003
+        },
+        {
+          "message_id": "7cafe1ca",
+          "receiver": 2,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 25.101000000000003
+        },
+        {
+          "message_id": "56f83b90",
+          "receiver": 0,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 25.301000000000002
+        },
+        {
+          "message_id": "56f83b90",
+          "receiver": 3,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 25.301000000000002
+        },
+        {
+          "message_id": "2f9f1834",
+          "receiver": 1,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 30.101000000000003
+        },
+        {
+          "message_id": "2f9f1834",
+          "receiver": 2,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 30.101000000000003
+        },
+        {
+          "message_id": "a33e18ba",
+          "receiver": 0,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 30.301000000000002
+        },
+        {
+          "message_id": "a33e18ba",
+          "receiver": 3,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 30.301000000000002
+        },
+        {
+          "message_id": "c0605450",
+          "receiver": 1,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 35.101
+        },
+        {
+          "message_id": "c0605450",
+          "receiver": 2,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 35.101
+        },
+        {
+          "message_id": "81478583",
+          "receiver": 0,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 35.300999999999995
+        },
+        {
+          "message_id": "81478583",
+          "receiver": 3,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 35.300999999999995
+        },
+        {
+          "message_id": "343d4c23",
+          "receiver": 1,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 40.101
+        },
+        {
+          "message_id": "343d4c23",
+          "receiver": 2,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 40.101
+        },
+        {
+          "message_id": "deb7debd",
+          "receiver": 0,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 40.300999999999995
+        },
+        {
+          "message_id": "deb7debd",
+          "receiver": 3,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 40.300999999999995
+        },
+        {
+          "message_id": "514159cc",
+          "receiver": 1,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 40.501
+        },
+        {
+          "message_id": "514159cc",
+          "receiver": 2,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 40.501
+        },
+        {
+          "message_id": "f9ed478a",
+          "receiver": 0,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 41.501
+        },
+        {
+          "message_id": "f9ed478a",
+          "receiver": 3,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_status",
+          "t_deliver": 41.501
+        },
+        {
+          "message_id": "69a9b52a",
+          "receiver": 1,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 45.101
+        },
+        {
+          "message_id": "69a9b52a",
+          "receiver": 2,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 45.101
+        },
+        {
+          "message_id": "9a5db1dc",
+          "receiver": 0,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 45.300999999999995
+        },
+        {
+          "message_id": "9a5db1dc",
+          "receiver": 3,
+          "latency_ms": 1.0,
+          "group": "oms.sa",
+          "app_kind": "oms_position",
+          "t_deliver": 45.300999999999995
+        }
+      ],
+      "hop_count_tx": {
+        "0": 225,
+        "1": 112,
+        "2": 64,
+        "3": 8
+      },
+      "tx_amplification_per_message": 1.662,
+      "message_count": 65,
+      "unique_receivers": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    "dynamic-mesh": {
+      "scenario": "dynamic-mesh",
+      "radio_range": 130.0,
+      "tmax": 30.0,
+      "event_count": 1058,
+      "kinds": {
+        "sim": 4,
+        "topology": 584,
+        "native": 2,
+        "state.member": 3,
+        "tx": 67,
+        "rx": 212,
+        "state.route": 60,
+        "drop": 103,
+        "deliver": 5,
+        "state.fg": 18
+      },
+      "packet_tx_by_kind": {
+        "JOIN_QUERY": 48,
+        "JOIN_REPLY": 11,
+        "DATA": 8
+      },
+      "jq_tx": 48,
+      "jr_tx": 11,
+      "data_tx": 8,
+      "drops": {
+        "duplicate": 100,
+        "not_fg": 3
+      },
+      "drop_total": 103,
+      "delivers_by_app": {
+        "text": 5
+      },
+      "deliver_total": 5,
+      "fg_nodes_seen": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        8,
+        9,
+        11
+      ],
+      "member_nodes_seen": [
+        3,
+        12,
+        15
+      ],
+      "positions": {
+        "0": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "1": {
+          "x": 120.0,
+          "y": 0.0
+        },
+        "2": {
+          "x": 240.0,
+          "y": 0.0
+        },
+        "3": {
+          "x": 360.0,
+          "y": 0.0
+        },
+        "4": {
+          "x": 228.47045724027492,
+          "y": 186.326684297312
+        },
+        "5": {
+          "x": 120.0,
+          "y": 120.0
+        },
+        "6": {
+          "x": 240.0,
+          "y": 120.0
+        },
+        "7": {
+          "x": 287.0553470028123,
+          "y": 238.7531364541961
+        },
+        "8": {
+          "x": 0.0,
+          "y": 240.0
+        },
+        "9": {
+          "x": 120.0,
+          "y": 240.0
+        },
+        "10": {
+          "x": 240.0,
+          "y": 240.0
+        },
+        "11": {
+          "x": 360.0,
+          "y": 240.0
+        },
+        "12": {
+          "x": 344.5967059944412,
+          "y": 121.17403624054563
+        },
+        "13": {
+          "x": 120.0,
+          "y": 360.0
+        },
+        "14": {
+          "x": 54.65529475904452,
+          "y": 52.754811500112055
+        },
+        "15": {
+          "x": 360.0,
+          "y": 360.0
+        }
+      },
+      "links": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          14
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          11,
+          15
+        ]
+      ],
+      "node_degree": {
+        "0": 2,
+        "1": 4,
+        "2": 3,
+        "3": 2,
+        "4": 5,
+        "5": 5,
+        "6": 6,
+        "7": 4,
+        "8": 1,
+        "9": 5,
+        "10": 5,
+        "11": 4,
+        "12": 3,
+        "13": 1,
+        "14": 3,
+        "15": 1
+      },
+      "avg_degree": 3.375,
+      "graph_density": 0.225,
+      "series": {
+        "tx": [
+          0,
+          26,
+          0,
+          0,
+          25,
+          0,
+          0,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rx": [
+          0,
+          74,
+          0,
+          0,
+          84,
+          0,
+          0,
+          54,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "drop": [
+          0,
+          25,
+          0,
+          0,
+          47,
+          0,
+          0,
+          31,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "deliver": [
+          0,
+          3,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state.fg": [
+          0,
+          9,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fg_count": [
+          0,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      },
+      "bucket_seconds": 1.0,
+      "latencies": [
+        {
+          "message_id": "5ad6fac3",
+          "receiver": 3,
+          "latency_ms": 3.0,
+          "group": "demo",
+          "app_kind": "text",
+          "t_deliver": 1.0029999999999997
+        },
+        {
+          "message_id": "5ad6fac3",
+          "receiver": 12,
+          "latency_ms": 5.0,
+          "group": "demo",
+          "app_kind": "text",
+          "t_deliver": 1.0049999999999994
+        },
+        {
+          "message_id": "5ad6fac3",
+          "receiver": 15,
+          "latency_ms": 6.0,
+          "group": "demo",
+          "app_kind": "text",
+          "t_deliver": 1.0059999999999993
+        },
+        {
+          "message_id": "285b7144",
+          "receiver": 3,
+          "latency_ms": 3.0,
+          "group": "demo",
+          "app_kind": "text",
+          "t_deliver": 4.503000000000001
+        },
+        {
+          "message_id": "285b7144",
+          "receiver": 12,
+          "latency_ms": 4.0,
+          "group": "demo",
+          "app_kind": "text",
+          "t_deliver": 4.504000000000001
+        }
+      ],
+      "hop_count_tx": {
+        "0": 15,
+        "1": 6,
+        "2": 12,
+        "3": 13,
+        "4": 14,
+        "5": 5,
+        "6": 2
+      },
+      "tx_amplification_per_message": 4.0,
+      "message_count": 2,
+      "unique_receivers": [
+        3,
+        12,
+        15
+      ]
+    }
+  },
+  "range_sensitivity_basic_mesh": [
+    {
+      "range": 60,
+      "links": 0,
+      "graph_density": 0.0,
+      "delivered_to": [],
+      "deliver_count": 0,
+      "fg_nodes": [],
+      "fg_count": 0,
+      "tx": 1,
+      "drops": 0,
+      "delivery_success": 0.0
+    },
+    {
+      "range": 80,
+      "links": 0,
+      "graph_density": 0.0,
+      "delivered_to": [],
+      "deliver_count": 0,
+      "fg_nodes": [],
+      "fg_count": 0,
+      "tx": 1,
+      "drops": 0,
+      "delivery_success": 0.0
+    },
+    {
+      "range": 100,
+      "links": 2,
+      "graph_density": 0.1333,
+      "delivered_to": [],
+      "deliver_count": 0,
+      "fg_nodes": [],
+      "fg_count": 0,
+      "tx": 1,
+      "drops": 0,
+      "delivery_success": 0.0
+    },
+    {
+      "range": 120,
+      "links": 2,
+      "graph_density": 0.1333,
+      "delivered_to": [],
+      "deliver_count": 0,
+      "fg_nodes": [],
+      "fg_count": 0,
+      "tx": 1,
+      "drops": 0,
+      "delivery_success": 0.0
+    },
+    {
+      "range": 140,
+      "links": 6,
+      "graph_density": 0.4,
+      "delivered_to": [
+        3,
+        5
+      ],
+      "deliver_count": 2,
+      "fg_nodes": [
+        1,
+        3
+      ],
+      "fg_count": 2,
+      "tx": 9,
+      "drops": 7,
+      "delivery_success": 1.0
+    },
+    {
+      "range": 160,
+      "links": 8,
+      "graph_density": 0.5333,
+      "delivered_to": [
+        3,
+        5
+      ],
+      "deliver_count": 2,
+      "fg_nodes": [
+        1,
+        3
+      ],
+      "fg_count": 2,
+      "tx": 9,
+      "drops": 11,
+      "delivery_success": 1.0
+    },
+    {
+      "range": 180,
+      "links": 8,
+      "graph_density": 0.5333,
+      "delivered_to": [
+        3,
+        5
+      ],
+      "deliver_count": 2,
+      "fg_nodes": [
+        1,
+        3
+      ],
+      "fg_count": 2,
+      "tx": 9,
+      "drops": 11,
+      "delivery_success": 1.0
+    },
+    {
+      "range": 200,
+      "links": 10,
+      "graph_density": 0.6667,
+      "delivered_to": [
+        3,
+        5
+      ],
+      "deliver_count": 2,
+      "fg_nodes": [
+        1,
+        3
+      ],
+      "fg_count": 2,
+      "tx": 9,
+      "drops": 15,
+      "delivery_success": 1.0
+    },
+    {
+      "range": 220,
+      "links": 14,
+      "graph_density": 0.9333,
+      "delivered_to": [
+        3,
+        5
+      ],
+      "deliver_count": 2,
+      "fg_nodes": [
+        1
+      ],
+      "fg_count": 1,
+      "tx": 9,
+      "drops": 23,
+      "delivery_success": 1.0
+    },
+    {
+      "range": 240,
+      "links": 14,
+      "graph_density": 0.9333,
+      "delivered_to": [
+        3,
+        5
+      ],
+      "deliver_count": 2,
+      "fg_nodes": [
+        1
+      ],
+      "fg_count": 1,
+      "tx": 9,
+      "drops": 23,
+      "delivery_success": 1.0
+    }
+  ],
+  "oms_sa_metrics": {
+    "group": "oms.sa",
+    "active_nodes": [
+      0,
+      1,
+      2,
+      3,
+      5
+    ],
+    "offer_msgs_per_s": 1.25,
+    "jq_tx": 185,
+    "data_tx": 108,
+    "dup_drops": 275,
+    "not_fg_drops": 15,
+    "delivers_oms_status": 29,
+    "delivers_oms_position": 90,
+    "expected_peer_pairs": 20,
+    "tx_amplification_data_per_originate": 1.662
+  },
+  "comparison": {
+    "scenarios": [
+      "basic-mesh",
+      "markov-mesh",
+      "overlay-mesh",
+      "oms-sa-mesh",
+      "dynamic-mesh"
+    ],
+    "event_counts": {
+      "basic-mesh": 97,
+      "markov-mesh": 308,
+      "overlay-mesh": 117,
+      "oms-sa-mesh": 1790,
+      "dynamic-mesh": 1058
+    },
+    "deliver_totals": {
+      "basic-mesh": 2,
+      "markov-mesh": 7,
+      "overlay-mesh": 2,
+      "oms-sa-mesh": 119,
+      "dynamic-mesh": 5
+    },
+    "drop_totals": {
+      "basic-mesh": 14,
+      "markov-mesh": 38,
+      "overlay-mesh": 20,
+      "oms-sa-mesh": 290,
+      "dynamic-mesh": 103
+    },
+    "jq_tx": {
+      "basic-mesh": 12,
+      "markov-mesh": 27,
+      "overlay-mesh": 12,
+      "oms-sa-mesh": 185,
+      "dynamic-mesh": 48
+    },
+    "data_tx": {
+      "basic-mesh": 0,
+      "markov-mesh": 8,
+      "overlay-mesh": 0,
+      "oms-sa-mesh": 108,
+      "dynamic-mesh": 8
+    },
+    "graph_density": {
+      "basic-mesh": 0.4,
+      "markov-mesh": 0.4,
+      "overlay-mesh": 0.4,
+      "oms-sa-mesh": 0.4,
+      "dynamic-mesh": 0.225
+    }
+  }
+}
