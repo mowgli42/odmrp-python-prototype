@@ -51,11 +51,11 @@ def test_play_at_1x_executes_scripted_events_progressively():
     eng, data = _load_playback()
     # Simulate the session run loop at 1×: many small steps through the script.
     horizon = script_horizon(data) + 0.5
+    # Joins at 0/2s; first text ("ODMRP works") at 8s — mid-window before delivery.
+    mid_lo, mid_hi = 2.05, 7.5
     while eng.scheduler.now < horizon - 1e-12:
         eng.step(0.020)
-        # Mid-run: after joins (at 0) but before text (at 1), members exist and
-        # delivery has not completed yet.
-        if 0.05 < eng.scheduler.now < 0.9:
+        if mid_lo < eng.scheduler.now < mid_hi:
             assert 3 in _members_for(eng, "demo")
             assert 5 in _members_for(eng, "demo")
             assert not any(
@@ -69,7 +69,7 @@ def test_play_at_1x_executes_scripted_events_progressively():
     for rid in (3, 5):
         inbox = eng.hosts[rid].get_state().inbox
         assert any(i.body == "ODMRP works" for i in inbox)
-    assert eng.scheduler.now > 1.0
+    assert eng.scheduler.now > script_horizon(data)
 
 
 def test_reset_restores_clean_initial_state_at_t0():
@@ -86,7 +86,7 @@ def test_reset_restores_clean_initial_state_at_t0():
         while sess.engine.scheduler.now < script_horizon(data) + 0.5:
             async with sess._lock:
                 sess.engine.step(0.020)
-        assert sess.engine.scheduler.now > 1.0
+        assert sess.engine.scheduler.now > script_horizon(data)
         assert any(e.kind == "deliver" for e in sess.engine.bus.ring)
 
         await sess.reset()

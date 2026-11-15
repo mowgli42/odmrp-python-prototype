@@ -1,10 +1,20 @@
+from pathlib import Path
+
+import yaml
 from fastapi.testclient import TestClient
 
 from odmrp_sim.api.app import app
 from odmrp_sim.services.scenarios import script_horizon
 
+ROOT = Path(__file__).resolve().parents[3]
+BASIC = ROOT / "scenarios" / "basic-mesh.yaml"
 
 client = TestClient(app)
+
+
+def _basic_horizon() -> float:
+    data = yaml.safe_load(BASIC.read_text(encoding="utf-8"))
+    return script_horizon(data) + 0.5
 
 
 def test_health_and_scenario():
@@ -27,9 +37,8 @@ def test_health_and_scenario():
     ]
     assert fg == []
 
-    # Advance through the script (joins at 0, text at 1) plus settle
-    horizon = script_horizon({"script": [{"at": 0.0}, {"at": 1.0}]}) + 0.5
-    r = client.post("/api/sim/step", json={"dt": horizon})
+    # Advance through the full script plus settle
+    r = client.post("/api/sim/step", json={"dt": _basic_horizon()})
     assert r.status_code == 200
     snap = r.json()
     fg = [
@@ -48,7 +57,7 @@ def test_health_and_scenario():
 
 def test_reset_reloads_scenario_at_t0():
     client.post("/api/network/scenario?name=basic-mesh")
-    client.post("/api/sim/step", json={"dt": 1.5})
+    client.post("/api/sim/step", json={"dt": _basic_horizon()})
     r = client.post("/api/sim/reset")
     assert r.status_code == 200
     snap = r.json()

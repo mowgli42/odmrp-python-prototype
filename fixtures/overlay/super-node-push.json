@@ -2,12 +2,12 @@
   "from_node": 0,
   "at": 0.5,
   "policy": {
-    "max_neighbors": 3,
+    "max_neighbors": 4,
     "preference": "mixed",
     "refresh_interval": 5.0,
     "prefer_super_peers": true,
     "prefer_staging_capable": true,
-    "soft_state_ttl": 15.0
+    "soft_state_ttl": 60.0
   },
   "membership": [
     {
@@ -46,6 +46,13 @@
         "tunnel_endpoint": "ipsec://10.8.0.2:500",
         "status": "up",
         "priority": 10,
+        "reason": "super_node"
+      },
+      {
+        "peer_id": 2,
+        "tunnel_endpoint": "ipsec://10.8.0.3:500",
+        "status": "up",
+        "priority": 15,
         "reason": "super_node"
       },
       {
@@ -94,7 +101,7 @@
       "group": "demo",
       "source_node": 0,
       "body": "ODMRP overlay hello — short message over FG mesh",
-      "at": 1.0,
+      "at": 8.0,
       "intended_members": [3, 5]
     }
   ],

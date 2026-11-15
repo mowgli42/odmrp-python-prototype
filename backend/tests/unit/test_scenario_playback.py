@@ -28,6 +28,11 @@ def test_run_until_executes_script_progressively():
     data = load_scenario(eng, SCENARIO)
     eng.run_until(0.05)
     assert "demo" in eng.hosts[3].get_state().members
+    # Second join is scripted later — not yet a member.
+    assert "demo" not in eng.hosts[5].get_state().members
+    assert not any(e.kind == "deliver" for e in eng.bus.ring)
+
+    eng.run_until(2.05)
     assert "demo" in eng.hosts[5].get_state().members
     assert not any(e.kind == "deliver" for e in eng.bus.ring)
 
@@ -46,7 +51,7 @@ def test_reload_restores_t0_paused():
     eng = SimulationEngine()
     data = load_scenario(eng, SCENARIO)
     eng.run_until(script_horizon(data) + 0.5)
-    assert eng.scheduler.now > 1.0
+    assert eng.scheduler.now > script_horizon(data)
 
     load_scenario(eng, SCENARIO)
     assert eng.scheduler.now == 0.0

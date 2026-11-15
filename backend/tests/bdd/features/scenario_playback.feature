@@ -17,7 +17,7 @@ Feature: Scenario playback controls
     Then scripted joins and the text payload have executed
     And the forwarding group for "demo" is nodes 1 and 3
     And nodes 3 and 5 have delivered "ODMRP works"
-    And simulation time is greater than 1
+    And simulation time is past the script horizon
 
   Scenario: Reset restores clean initial state at t=0
     Given the basic-mesh scenario is loaded for playback

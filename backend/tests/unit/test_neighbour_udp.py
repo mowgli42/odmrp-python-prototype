@@ -65,13 +65,15 @@ def _build_configs(base_port: int = 19000) -> list[AgentConfig]:
 def test_neighbour_udp_basic_mesh_delivers():
     cfgs = _build_configs()
     agents = [NeighbourUdpAgent(c) for c in cfgs]
+    # First scripted text is at 8s; run a bit past that (not the full 45s story).
+    until = 10.0
     threads = [
-        threading.Thread(target=a.run, kwargs={"until": 3.0}, daemon=True) for a in agents
+        threading.Thread(target=a.run, kwargs={"until": until}, daemon=True) for a in agents
     ]
     for t in threads:
         t.start()
     for t in threads:
-        t.join(timeout=5)
+        t.join(timeout=until + 5)
     try:
         delivered = sorted(
             a.cfg.node_id

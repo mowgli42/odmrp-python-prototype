@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import json
 import os
+import select
 import subprocess
 import sys
 import threading
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Sequence
@@ -21,6 +23,9 @@ _REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_JAVA_JAR = _REPO_ROOT / "java-node" / "dist" / "odmrp-java-node.jar"
 DEFAULT_JAVA_BIN = os.environ.get("JAVA_HOME", str(Path.home() / "tools" / "jdk")) + "/bin/java"
 
+# Bound every child stdout read so a wedged native/Java node cannot freeze the API.
+DEFAULT_RPC_TIMEOUT_S = 5.0
+
 
 @dataclass
 class ExternalProcessNode:
@@ -34,11 +39,13 @@ class ExternalProcessNode:
     # When set, every NDJSON request/reply is appended for file monitoring.
     log_path: Path | None = None
     env: dict[str, str] = field(default_factory=dict)
+    rpc_timeout_s: float = DEFAULT_RPC_TIMEOUT_S
     _proc: subprocess.Popen[str] | None = field(default=None, repr=False)
     _next_id: int = 1
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
     _cached_next_timer: float | None = None
     _log: Any = field(default=None, repr=False)
+    _stderr_thread: threading.Thread | None = field(default=None, repr=False)
 
     @classmethod
     def java(
@@ -88,6 +95,18 @@ class ExternalProcessNode:
         self._log.write(f"{direction} {line.rstrip()}\n")
         self._log.flush()
 
+    def _drain_stderr(self) -> None:
+        """Read child stderr so a chatty native node cannot fill the pipe and deadlock."""
+        proc = self._proc
+        if proc is None or proc.stderr is None:
+            return
+        try:
+            for line in proc.stderr:
+                if self.log_path is not None:
+                    self._write_log("stderr", line.rstrip("\n"))
+        except Exception:
+            pass
+
     def _ensure(self) -> None:
         if self._proc is not None and self._proc.poll() is None:
             return
@@ -103,8 +122,79 @@ class ExternalProcessNode:
             bufsize=1,
             env=child_env,
         )
+        self._stderr_thread = threading.Thread(
+            target=self._drain_stderr, name=f"ext-stderr-{self.node_id}", daemon=True
+        )
+        self._stderr_thread.start()
         if self.log_path is not None:
             self._write_log("#", f"spawn {' '.join(self.command)} pid={self._proc.pid}")
+
+    def _kill_proc(self) -> None:
+        """Terminate the child without taking ``_lock`` (unblocks in-flight readline)."""
+        proc = self._proc
+        if proc is None:
+            return
+        try:
+            if proc.stdin is not None and not proc.stdin.closed:
+                proc.stdin.close()
+        except Exception:
+            pass
+        try:
+            if proc.poll() is None:
+                proc.kill()
+        except Exception:
+            pass
+        try:
+            proc.wait(timeout=1.0)
+        except Exception:
+            pass
+
+    def interrupt(self) -> None:
+        """Kill the child so any blocked RPC read returns. Safe from another thread."""
+        self._kill_proc()
+
+    def _stdout_has_buffered_line(self) -> bool:
+        """True if the text wrapper already has a complete line (select would miss it)."""
+        stdout = self._proc.stdout if self._proc else None
+        if stdout is None:
+            return False
+        try:
+            buf = getattr(stdout, "_buffer", None)
+            if buf is None:
+                raw = getattr(stdout, "buffer", None)
+                buf = getattr(raw, "_buffer", None) if raw is not None else None
+            if buf is None:
+                return False
+            data = buf.peek() if hasattr(buf, "peek") else b""
+            return b"\n" in data
+        except Exception:
+            return False
+
+    def _readline_bounded(self, op: str) -> str:
+        """Read one NDJSON reply line, or kill the child and raise on timeout."""
+        assert self._proc is not None and self._proc.stdout is not None
+        stdout = self._proc.stdout
+        timeout = max(0.05, float(self.rpc_timeout_s))
+        deadline = time.monotonic() + timeout
+        fd = stdout.fileno()
+        while True:
+            if self._stdout_has_buffered_line():
+                return stdout.readline()
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                self._write_log("!", f"timeout on {op} after {timeout}s")
+                self._kill_proc()
+                raise TimeoutError(
+                    f"external node RPC timed out on {op} after {timeout}s"
+                )
+            try:
+                ready, _, _ = select.select([fd], [], [], remaining)
+            except (ValueError, OSError) as exc:
+                self._write_log("!", f"select failed on {op}: {exc}")
+                self._kill_proc()
+                raise RuntimeError(f"external node pipe closed on {op}: {exc}") from exc
+            if ready:
+                return stdout.readline()
 
     def _rpc(self, op: str, **fields) -> dict:
         with self._lock:
@@ -115,11 +205,26 @@ class ExternalProcessNode:
             msg = {"op": op, "id": req_id, **fields}
             line = json.dumps(msg, separators=(",", ":"))
             self._write_log("→", line)
-            self._proc.stdin.write(line + "\n")
-            self._proc.stdin.flush()
-            reply = self._proc.stdout.readline()
+            try:
+                self._proc.stdin.write(line + "\n")
+                self._proc.stdin.flush()
+            except (BrokenPipeError, OSError) as exc:
+                self._write_log("!", f"stdin failed on {op}: {exc}")
+                self._kill_proc()
+                raise RuntimeError(f"external node stdin failed on {op}: {exc}") from exc
+            try:
+                reply = self._readline_bounded(op)
+            except TimeoutError:
+                raise
             if not reply:
-                err = self._proc.stderr.read() if self._proc.stderr else ""
+                err = ""
+                try:
+                    # Only drain stderr if the child has exited — a live child's
+                    # stderr.read() would block the same way stdout used to.
+                    if self._proc.stderr and self._proc.poll() is not None:
+                        err = self._proc.stderr.read() or ""
+                except Exception:
+                    pass
                 self._write_log("!", f"died on {op}: {err}")
                 raise RuntimeError(f"external node died on {op}: {err}")
             self._write_log("←", reply)
@@ -192,34 +297,18 @@ class ExternalProcessNode:
         return st
 
     def close(self) -> None:
-        if self._proc is None:
+        """Tear down the child. Never blocks on a wedged RPC (kill, don't shutdown-RPC)."""
+        # Kill first without taking _lock so an in-flight readline unblocks and
+        # releases _lock; then take the lock to clear bookkeeping.
+        self._kill_proc()
+        with self._lock:
+            self._proc = None
             if self._log is not None:
                 try:
                     self._log.close()
                 except Exception:
                     pass
                 self._log = None
-            return
-        try:
-            if self._proc.poll() is None:
-                self._rpc("shutdown")
-        except Exception:
-            pass
-        try:
-            self._proc.terminate()
-            self._proc.wait(timeout=2)
-        except Exception:
-            try:
-                self._proc.kill()
-            except Exception:
-                pass
-        self._proc = None
-        if self._log is not None:
-            try:
-                self._log.close()
-            except Exception:
-                pass
-            self._log = None
 
     def __del__(self) -> None:
         try:

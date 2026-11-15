@@ -6,12 +6,17 @@ import asyncio
 from pathlib import Path
 
 from odmrp_sim.model.params import ProtocolParams
+from odmrp_sim.protocol.external_node import DEFAULT_RPC_TIMEOUT_S, ExternalProcessNode
 from odmrp_sim.services.messaging import MessagingService
 from odmrp_sim.services.scenarios import load_scenario
 from odmrp_sim.sim.engine import SimMode, SimulationEngine
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 SCENARIOS = REPO_ROOT / "scenarios"
+
+# How long pause waits for the current step (in a worker thread) before killing
+# native/Java children so a wedged readline cannot hold Reset forever.
+_PAUSE_JOIN_TIMEOUT_S = DEFAULT_RPC_TIMEOUT_S + 1.0
 
 
 class Session:
@@ -22,6 +27,13 @@ class Session:
         self._lock = asyncio.Lock()
         self.ws_clients: set = set()
         self.scenario_name: str | None = None
+
+    def _interrupt_external_nodes(self) -> None:
+        """Kill external children without waiting on RPC — unblocks in-flight reads."""
+        for host in list(self.engine.hosts.values()):
+            impl = host.impl
+            if isinstance(impl, ExternalProcessNode):
+                impl.interrupt()
 
     async def load_named_scenario(self, name: str) -> dict:
         """Pause, load scenario YAML, schedule script ops, leave paused at t=0."""
@@ -42,7 +54,8 @@ class Session:
         async with self._lock:
             if self.engine.mode == SimMode.RUNNING:
                 raise RuntimeError("paused only")
-            self.engine.step(dt)
+            # Offload in case a native RPC is slow; keeps the event loop alive.
+            await asyncio.to_thread(self.engine.step, dt)
             return self.engine.snapshot()
 
     async def run(self) -> None:
@@ -54,13 +67,24 @@ class Session:
     async def pause(self) -> None:
         self.engine.mode = SimMode.PAUSED
         self.engine.bus.emit(self.engine.scheduler.now, -1, "sim", op="pause")
-        if self._runner and not self._runner.done():
-            self._runner.cancel()
-            try:
-                await self._runner
-            except asyncio.CancelledError:
-                pass
+        runner = self._runner
+        if runner is None or runner.done():
             self._runner = None
+            return
+        # Prefer a clean exit after the current step (mode flip). If a native
+        # RPC is wedged past the join timeout, kill children to unblock readline.
+        try:
+            await asyncio.wait_for(asyncio.shield(runner), timeout=_PAUSE_JOIN_TIMEOUT_S)
+        except asyncio.TimeoutError:
+            self._interrupt_external_nodes()
+            runner.cancel()
+            try:
+                await asyncio.wait_for(runner, timeout=2.0)
+            except (asyncio.TimeoutError, asyncio.CancelledError):
+                pass
+        except asyncio.CancelledError:
+            pass
+        self._runner = None
 
     async def reset(self) -> None:
         """Pause, clear engine, and reload the current scenario at t=0 (script scheduled only)."""
@@ -85,7 +109,13 @@ class Session:
                     if self.engine.mode != SimMode.RUNNING:
                         break
                     dt = 0.020 * self.engine.speed
-                    self.engine.step(dt)
+                    # Never block the asyncio loop on a sync native readline.
+                    try:
+                        await asyncio.to_thread(self.engine.step, dt)
+                    except (TimeoutError, RuntimeError):
+                        # Wedged/dead external RPC: stop playback; Reset can reload.
+                        self.engine.mode = SimMode.PAUSED
+                        break
                 await asyncio.sleep(0.020)
         except asyncio.CancelledError:
             return

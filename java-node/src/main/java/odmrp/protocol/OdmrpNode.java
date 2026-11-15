@@ -226,6 +226,8 @@ public final class OdmrpNode {
         cache.add(packet.source, packet.seq, now);
 
         if (hasJq) {
+            // New JQ seq = new refresh cycle: allow JR again (mirrors source clear).
+            jrSent.remove(packet.group);
             routes.put(
                     packet.source,
                     new RouteEntry(previousHop, packet.seq, now + params.routeTimeout));

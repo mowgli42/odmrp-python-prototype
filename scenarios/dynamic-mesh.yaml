@@ -6,6 +6,7 @@ params:
   route_refresh_interval: 3.0
   fg_timeout: 9.0
   route_timeout: 9.0
+  source_idle_timeout: 60.0
   jq_jitter: 0.0
   jr_delay: 0.0
   hop_delay: 0.001
@@ -43,16 +44,22 @@ mobility:
   bounds: [0, 0, 360, 360]
   seed: 42
 script:
+  # Joins → traffic → corridor break/rebuild across ~50s; heartbeats < fg_timeout.
   - { at: 0.0, op: join, node: 3, group: demo }
-  - { at: 0.0, op: join, node: 12, group: demo }
-  - { at: 0.0, op: join, node: 15, group: demo }
-  - { at: 1.0, op: text, node: 0, group: demo, text: "ODMRP dynamic mesh" }
+  - { at: 1.5, op: join, node: 12, group: demo }
+  - { at: 3.0, op: join, node: 15, group: demo }
+  - { at: 8.0, op: text, node: 0, group: demo, text: "ODMRP dynamic mesh" }
+  - { at: 14.0, op: text, node: 0, group: demo, text: "grid heartbeat" }
+  - { at: 20.0, op: text, node: 0, group: demo, text: "before corridor break" }
   # Scripted corridor break / rebuild — proves FG soft-state under churn
-  - { at: 2.5, op: move, node: 1, x: 60, y: -40 }
-  - { at: 2.5, op: move, node: 2, x: 300, y: -40 }
-  - { at: 4.0, op: move, node: 1, x: 120, y: 0 }
-  - { at: 4.0, op: move, node: 2, x: 240, y: 0 }
-  - { at: 4.5, op: text, node: 0, group: demo, text: "after topology repair" }
+  - { at: 25.0, op: move, node: 1, x: 60, y: -40 }
+  - { at: 25.0, op: move, node: 2, x: 300, y: -40 }
+  - { at: 28.0, op: text, node: 0, group: demo, text: "corridor open" }
+  - { at: 35.0, op: move, node: 1, x: 120, y: 0 }
+  - { at: 35.0, op: move, node: 2, x: 240, y: 0 }
+  - { at: 40.0, op: text, node: 0, group: demo, text: "after topology repair" }
+  - { at: 46.0, op: text, node: 0, group: demo, text: "grid settled" }
+  - { at: 50.0, op: text, node: 0, group: demo, text: "dynamic-mesh complete" }
 expect:
   delivered_to_min: 2
   native_nodes: [5, 10]

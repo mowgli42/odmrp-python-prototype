@@ -226,8 +226,9 @@ nodes:
   - { id: 5, x: 400, y: 200 }   # receiver
 script:
   - { at: 0.0, op: join,  node: 3, group: demo }
-  - { at: 0.0, op: join,  node: 5, group: demo }
-  - { at: 1.0, op: text,  node: 0, group: demo, text: "ODMRP works" }
+  - { at: 2.0, op: join,  node: 5, group: demo }
+  - { at: 8.0, op: text,  node: 0, group: demo, text: "ODMRP works" }
+  # … heartbeats through ~45s (see scenarios/basic-mesh.yaml)
 expect:
   fg_nodes: [1, 3]                # with jitter 0; see sequences/01 for the jittered alternative {1, 2, 4}
   delivered_to: [3, 5]

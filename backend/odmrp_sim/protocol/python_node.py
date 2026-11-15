@@ -183,6 +183,8 @@ class PythonODMRPNode:
         self._cache.add(packet.source, packet.seq, now)
 
         if has_jq:
+            # New JQ seq = new refresh cycle: allow JR again (mirrors source clear).
+            self._jr_sent.pop(packet.group, None)
             # Backward learning (always on first sight of this seq)
             self._routes[packet.source] = RouteEntry(
                 next_hop=previous_hop,
