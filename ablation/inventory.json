@@ -1,0 +1,248 @@
+{
+  "repo": "odmrp-python-prototype",
+  "captured_at": "2026-12-04T04:50:00-05:00",
+  "total_bytes": 192833,
+  "file_count": 40,
+  "files": [
+    {
+      "path": "docs/implementation-plan.md",
+      "bytes": 24472,
+      "lines": 407,
+      "kind": "architecture_or_docs"
+    },
+    {
+      "path": "docs/review/architecture-review.md",
+      "bytes": 18771,
+      "lines": 165,
+      "kind": "architecture_or_docs"
+    },
+    {
+      "path": "docs/architecture/03-data-model-and-interfaces.md",
+      "bytes": 9853,
+      "lines": 236,
+      "kind": "architecture_or_docs"
+    },
+    {
+      "path": "specs/overlay/spec.md",
+      "bytes": 9213,
+      "lines": 151,
+      "kind": "spec"
+    },
+    {
+      "path": "design.md",
+      "bytes": 8119,
+      "lines": 115,
+      "kind": "openspec_prose"
+    },
+    {
+      "path": "docs/review/adherence-matrix.md",
+      "bytes": 7910,
+      "lines": 58,
+      "kind": "architecture_or_docs"
+    },
+    {
+      "path": "specs/odmrp/spec.md",
+      "bytes": 6795,
+      "lines": 130,
+      "kind": "spec"
+    },
+    {
+      "path": "specs/java-reference/spec.md",
+      "bytes": 6702,
+      "lines": 132,
+      "kind": "spec"
+    },
+    {
+      "path": "docs/architecture/02-components-and-modules.md",
+      "bytes": 6693,
+      "lines": 146,
+      "kind": "architecture_or_docs"
+    },
+    {
+      "path": "docs/mockups/README.md",
+      "bytes": 6205,
+      "lines": 74,
+      "kind": "architecture_or_docs"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 5965,
+      "lines": 128,
+      "kind": "root_instructions"
+    },
+    {
+      "path": "docs/architecture/04-state-machines.md",
+      "bytes": 5615,
+      "lines": 123,
+      "kind": "architecture_or_docs"
+    },
+    {
+      "path": "docs/sequences/01-mesh-formation.md",
+      "bytes": 5615,
+      "lines": 111,
+      "kind": "architecture_or_docs"
+    },
+    {
+      "path": "docs/architecture/01-context-and-containers.md",
+      "bytes": 5009,
+      "lines": 101,
+      "kind": "architecture_or_docs"
+    },
+    {
+      "path": "specs/simulation/spec.md",
+      "bytes": 4850,
+      "lines": 110,
+      "kind": "spec"
+    },
+    {
+      "path": "docs/sequences/06-external-node-adapter.md",
+      "bytes": 4768,
+      "lines": 99,
+      "kind": "architecture_or_docs"
+    },
+    {
+      "path": "docs/sequences/03-soft-state-refresh-expiry.md",
+      "bytes": 4600,
+      "lines": 125,
+      "kind": "architecture_or_docs"
+    },
+    {
+      "path": "docs/sequences/05-ui-api-simulation.md",
+      "bytes": 4422,
+      "lines": 132,
+      "kind": "architecture_or_docs"
+    },
+    {
+      "path": "docs/sequences/04-messaging-file-transfer.md",
+      "bytes": 4419,
+      "lines": 116,
+      "kind": "architecture_or_docs"
+    },
+    {
+      "path": "docs/overlay-ipsec-sketch.md",
+      "bytes": 4030,
+      "lines": 92,
+      "kind": "architecture_or_docs"
+    },
+    {
+      "path": "docs/sequences/02-data-forwarding.md",
+      "bytes": 3886,
+      "lines": 86,
+      "kind": "architecture_or_docs"
+    },
+    {
+      "path": "DEMO.md",
+      "bytes": 3876,
+      "lines": 113,
+      "kind": "openspec_prose"
+    },
+    {
+      "path": "beads.md",
+      "bytes": 3364,
+      "lines": 46,
+      "kind": "openspec_prose"
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 3153,
+      "lines": 77,
+      "kind": "root_instructions"
+    },
+    {
+      "path": "tasks.md",
+      "bytes": 2673,
+      "lines": 54,
+      "kind": "openspec_prose"
+    },
+    {
+      "path": "specs/test-harness/spec.md",
+      "bytes": 2605,
+      "lines": 46,
+      "kind": "spec"
+    },
+    {
+      "path": "proposal.md",
+      "bytes": 2479,
+      "lines": 32,
+      "kind": "openspec_prose"
+    },
+    {
+      "path": ".cursor/rules/beads.mdc",
+      "bytes": 2476,
+      "lines": 67,
+      "kind": "rule"
+    },
+    {
+      "path": ".agents/skills/beads/SKILL.md",
+      "bytes": 2146,
+      "lines": 80,
+      "kind": "skill"
+    },
+    {
+      "path": "specs/visualization/spec.md",
+      "bytes": 2074,
+      "lines": 52,
+      "kind": "spec"
+    },
+    {
+      "path": "docs/external-node-contract.md",
+      "bytes": 2036,
+      "lines": 46,
+      "kind": "architecture_or_docs"
+    },
+    {
+      "path": "specs/messaging/spec.md",
+      "bytes": 1765,
+      "lines": 39,
+      "kind": "spec"
+    },
+    {
+      "path": "backend/tests/bdd/features/scenario_playback.feature",
+      "bytes": 1466,
+      "lines": 30,
+      "kind": "gherkin"
+    },
+    {
+      "path": "backend/tests/bdd/features/jreap_sa_feed.feature",
+      "bytes": 1134,
+      "lines": 21,
+      "kind": "gherkin"
+    },
+    {
+      "path": "backend/tests/bdd/features/gateway_dataplan.feature",
+      "bytes": 1111,
+      "lines": 19,
+      "kind": "gherkin"
+    },
+    {
+      "path": "backend/tests/bdd/features/overlay_unicast.feature",
+      "bytes": 1028,
+      "lines": 19,
+      "kind": "gherkin"
+    },
+    {
+      "path": "backend/tests/bdd/features/markov_links.feature",
+      "bytes": 746,
+      "lines": 16,
+      "kind": "gherkin"
+    },
+    {
+      "path": ".cursor/hooks.json",
+      "bytes": 312,
+      "lines": 20,
+      "kind": "cursor_config"
+    },
+    {
+      "path": "backend/tests/bdd/features/basic_mesh.feature",
+      "bytes": 302,
+      "lines": 6,
+      "kind": "gherkin"
+    },
+    {
+      "path": ".agents/skills/beads/agents/openai.yaml",
+      "bytes": 175,
+      "lines": 4,
+      "kind": "skill"
+    }
+  ]
+}

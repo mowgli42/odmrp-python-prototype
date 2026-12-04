@@ -1,0 +1,86 @@
+diff --git a/backend/odmrp_sim/model/params.py b/backend/odmrp_sim/model/params.py
+index d07cba8..b2e8e9d 100644
+--- a/backend/odmrp_sim/model/params.py
++++ b/backend/odmrp_sim/model/params.py
+@@ -23,6 +23,10 @@ class ProtocolParams:
+     fg_scope: FgScope = "group"
+     chunk_size: int = 1024
+ 
++    def validate(self) -> None:
++        if self.fg_timeout < self.route_refresh_interval:
++            raise ValueError("fg_timeout must be greater than or equal to route_refresh_interval")
++
+     def to_dict(self) -> dict[str, Any]:
+         return asdict(self)
+ 
+diff --git a/backend/odmrp_sim/services/scenarios.py b/backend/odmrp_sim/services/scenarios.py
+index bcf7cc7..51f27be 100644
+--- a/backend/odmrp_sim/services/scenarios.py
++++ b/backend/odmrp_sim/services/scenarios.py
+@@ -54,6 +54,7 @@ def load_scenario(engine: SimulationEngine, path: Path | str, messaging=None) ->
+     data = yaml.safe_load(path.read_text())
+     seed = int(data.get("seed", 42))
+     params = ProtocolParams.from_dict(data.get("params"))
++    params.validate()
+     engine.reset(seed=seed, params=params)
+     engine.topology.default_range = float(data.get("range", 130))
+     engine.scenario = data.get("name", path.stem)
+diff --git a/backend/tests/unit/test_protocol_params_defaults.py b/backend/tests/unit/test_protocol_params_defaults.py
+index f875145..1e9d812 100644
+--- a/backend/tests/unit/test_protocol_params_defaults.py
++++ b/backend/tests/unit/test_protocol_params_defaults.py
+@@ -2,6 +2,8 @@
+ 
+ from __future__ import annotations
+ 
++import pytest
++
+ from odmrp_sim.model.params import ProtocolParams
+ 
+ 
+@@ -16,3 +18,12 @@ def test_protocol_params_prototype_defaults() -> None:
+     assert p.jr_delay == 0.025
+     assert p.fg_scope == "group"
+     assert p.chunk_size == 1024
++
++
++def test_protocol_params_validate_accepts_sufficient_fg_timeout() -> None:
++    ProtocolParams(route_refresh_interval=3.0, fg_timeout=3.0).validate()
++
++
++def test_protocol_params_validate_rejects_short_fg_timeout() -> None:
++    with pytest.raises(ValueError, match="fg_timeout"):
++        ProtocolParams(route_refresh_interval=3.0, fg_timeout=2.9).validate()
+diff --git a/backend/tests/unit/test_scenario_playback.py b/backend/tests/unit/test_scenario_playback.py
+index bdded81..f7dd101 100644
+--- a/backend/tests/unit/test_scenario_playback.py
++++ b/backend/tests/unit/test_scenario_playback.py
+@@ -2,6 +2,8 @@
+ 
+ from pathlib import Path
+ 
++import pytest
++
+ from odmrp_sim.services.scenarios import load_scenario, script_horizon
+ from odmrp_sim.sim.engine import SimMode, SimulationEngine
+ 
+@@ -23,6 +25,18 @@ def test_load_scenario_schedules_without_advancing_time():
+     assert not any(e.kind == "deliver" for e in eng.bus.ring)
+ 
+ 
++def test_load_scenario_rejects_invalid_protocol_params(tmp_path: Path):
++    scenario = tmp_path / "invalid.yaml"
++    scenario.write_text(
++        "params:\n"
++        "  route_refresh_interval: 3.0\n"
++        "  fg_timeout: 2.9\n"
++    )
++
++    with pytest.raises(ValueError, match="fg_timeout"):
++        load_scenario(SimulationEngine(), scenario)
++
++
+ def test_run_until_executes_script_progressively():
+     eng = SimulationEngine()
+     data = load_scenario(eng, SCENARIO)
+
