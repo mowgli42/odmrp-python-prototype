@@ -1,0 +1,55 @@
+{
+  "timezone": "America/New_York",
+  "opened_by_run": {
+    "A-r1": [
+      "AGENTS.md"
+    ],
+    "A-r2": [
+      "AGENTS.md"
+    ],
+    "A-r3": [
+      "AGENTS.md"
+    ],
+    "B-r1": [
+      "AGENTS.md",
+      "design.md"
+    ],
+    "B-r2": [
+      "AGENTS.md"
+    ],
+    "B-r3": [
+      "AGENTS.md"
+    ],
+    "C-r1": [
+      "AGENTS.md"
+    ],
+    "C-r2": [
+      "AGENTS.md"
+    ],
+    "C-r3": [
+      "AGENTS.md"
+    ]
+  },
+  "never_opened_when_present": [
+    ".cursor/rules/beads.mdc",
+    ".agents/skills/beads/SKILL.md",
+    "CLAUDE.md",
+    "beads.md",
+    "proposal.md",
+    "tasks.md",
+    "DEMO.md",
+    "docs/architecture/*",
+    "docs/sequences/*",
+    "docs/review/*",
+    "docs/implementation-plan.md",
+    "specs/*/spec.md (non-executable Gherkin essays)",
+    "backend/tests/bdd/features/*.feature"
+  ],
+  "sometimes_opened": [
+    "design.md (1/3 B replicates)"
+  ],
+  "consistently_opened": [
+    "AGENTS.md"
+  ],
+  "extra_text_effect": "Median A=B=C=10.0 after probes+blind judge. Larger instruction sets never opened architecture/specs/skills and did not improve task scores. B opened design.md once with no median lift. Extra text did not help; no evidence it hurt scores either."
+}

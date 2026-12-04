@@ -1,0 +1,44 @@
+{
+  "timezone": "America/New_York",
+  "completed_at": "2026-12-04T04:58:00-05:00",
+  "preregistered_prune_rule": "Drop the larger text set unless its median score beats the smaller set by >= 2.0 points.",
+  "inventory_before_bytes": 192833,
+  "inventory_post_conversion_bytes": 42841,
+  "conditions": {
+    "A": "full pre-conversion (~193 KiB)",
+    "B": "domain-only after conversion",
+    "C": "minimal AGENTS.md only"
+  },
+  "medians": {
+    "A": 10.0,
+    "B": 10.0,
+    "C": 10.0
+  },
+  "comparisons": {
+    "A_vs_B": {
+      "delta_median": 0.0,
+      "keep_larger": false
+    },
+    "A_vs_C": {
+      "delta_median": 0.0,
+      "keep_larger": false
+    },
+    "B_vs_C": {
+      "delta_median": 0.0,
+      "keep_larger": false
+    }
+  },
+  "keep_condition": "C",
+  "judge": "grok-4.7-high (blind)",
+  "replicates": "gpt-5.6-sol-medium \u00d7 9",
+  "leak_audit_summary": "Median A=B=C=10.0 after probes+blind judge. Larger instruction sets never opened architecture/specs/skills and did not improve task scores. B opened design.md once with no median lift. Extra text did not help; no evidence it hurt scores either.",
+  "actions_taken": [
+    "Converted ProtocolParams defaults + ODMRPNode surface + agent-surface budgets into unit tests",
+    "Deleted restating architecture/sequence/review/plan prose from live tree (retained in ablation/conditions/A)",
+    "Stripped non-executable Gherkin from specs; collapsed beads essays",
+    "Ablation A/B/C n=3: all medians 10.0 \u2192 keep C per prune rule (delta < 2)",
+    "Collapsed always-on surface to minimal AGENTS.md; removed beads rule/skill and CLAUDE.md",
+    "Kept design.md/specs/DEMO as on-demand human docs (not linked from AGENTS)",
+    "Ported ProtocolParams.validate() + scenario wire + tests from ablation success (not new prose)"
+  ]
+}

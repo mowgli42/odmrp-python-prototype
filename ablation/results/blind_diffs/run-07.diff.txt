@@ -1,0 +1,900 @@
+diff --git c/.agents/skills/beads/SKILL.md w/.agents/skills/beads/SKILL.md
+deleted file mode 100644
+index 1055b38..0000000
+--- c/.agents/skills/beads/SKILL.md
++++ /dev/null
+@@ -1,8 +0,0 @@
+----
+-name: beads
+-description: Use when working in a repository that uses bd or Beads for durable project task tracking, issue dependencies, blocker management, multi-session handoff, or shared work memory.
+----
+-
+-# Beads
+-
+-Run `bd prime`, then use the `bd` CLI (`bd ready`, `bd show`, `bd update --claim`, `bd close`). Prefer `--json` when parsing. Do not use `bd edit`.
+diff --git c/.agents/skills/beads/agents/openai.yaml w/.agents/skills/beads/agents/openai.yaml
+deleted file mode 100644
+index 09c3b8f..0000000
+--- c/.agents/skills/beads/agents/openai.yaml
++++ /dev/null
+@@ -1,4 +0,0 @@
+-interface:
+-  display_name: "Beads"
+-  short_description: "Project task tracking with bd"
+-  default_prompt: "Use $beads to inspect ready work and manage durable project tasks."
+diff --git c/.cursor/rules/beads.mdc w/.cursor/rules/beads.mdc
+deleted file mode 100644
+index f430ea7..0000000
+--- c/.cursor/rules/beads.mdc
++++ /dev/null
+@@ -1,10 +0,0 @@
+----
+-alwaysApply: true
+----
+-
+-# Beads
+-
+-This repo uses Beads (`bd`). Run `bd prime` for workflow commands.
+-
+-- Track shared work with `bd`, not markdown TODO files.
+-- Default: do not commit, push, or `bd dolt push` unless the user asks.
+diff --git c/AGENTS.md w/AGENTS.md
+index 48f2ef1..522fc7b 100644
+--- c/AGENTS.md
++++ w/AGENTS.md
+@@ -1,13 +1,3 @@
+ # Agent instructions
+ 
+-## Shell
+-
+-Use non-interactive flags so the agent cannot hang on prompts: `cp -f`, `mv -f`, `rm -f` / `rm -rf`, `ssh -o BatchMode=yes`, `scp -o BatchMode=yes`, `apt-get -y`.
+-
+-## Task tracking
+-
+-Run `bd prime` for Beads workflow. Do not treat `.beads/issues.jsonl` as the source of truth.
+-
+-## Domain
+-
+-Protocol defaults and the ODMRPNode surface live in code (`odmrp_sim.model.params.ProtocolParams`, `odmrp_sim.protocol.interface.ODMRPNode`). ADR judgment calls: `design.md`. Executable scenarios: `backend/tests/bdd/features/`. Open goals: `bd list --parent odmrp-azt`.
++Use non-interactive shell flags (`cp -f`, `mv -f`, `rm -f`). Protocol behavior is defined by code and tests under `backend/`.
+diff --git c/CLAUDE.md w/CLAUDE.md
+deleted file mode 100644
+index bd4c639..0000000
+--- c/CLAUDE.md
++++ /dev/null
+@@ -1,3 +0,0 @@
+-# Claude
+-
+-Follow `AGENTS.md`. Build/test: `cd backend && python3 -m pip install -e '.[dev]' && python3 -m pytest`.
+diff --git c/DEMO.md w/DEMO.md
+deleted file mode 100644
+index b0f04f4..0000000
+--- c/DEMO.md
++++ /dev/null
+@@ -1,113 +0,0 @@
+-# Demo walkthrough
+-
+-## Prerequisites
+-- Python 3.11+
+-- Node.js 20+
+-
+-## Install
+-
+-```bash
+-cd backend
+-python3 -m pip install -e '.[dev]'
+-
+-cd ../frontend
+-npm install
+-```
+-
+-## Run (two terminals)
+-
+-```bash
+-# terminal 1 — API + simulator
+-cd backend
+-PYTHONPATH=. python3 -m uvicorn odmrp_sim.api.app:app --host 127.0.0.1 --port 8000
+-
+-# terminal 2 — UI (proxies /api and /ws to :8000)
+-cd frontend
+-npm run dev -- --host 127.0.0.1 --port 5173
+-```
+-
+-Open http://127.0.0.1:5173/
+-
+-The UI loads `scenarios/dynamic-mesh.yaml` on connect (16-node grid, waypoint mobility, native process nodes **5** and **10**). Switch to `basic-mesh` from the Scenario dropdown for the classic 6-node ring.
+-
+-On **dynamic-mesh** after settle you should see:
+-
+-- A 4×4 grid with denser mesh links and FG/member roles on the path to receivers **3 / 12 / 15**
+-- **NAT** badges on process-backed nodes **5** and **10** — select one to tail `traces/native-*.log`
+-- Trace events for `tx` / `rx` / `state.fg` / `deliver` / `topology` as mobility and scripted moves run
+-- Press **Run** to watch waypoint movers change adjacency live
+-
+-On **basic-mesh**: source **0**, receivers **3** and **5**, FG on **1** and **3**, inbox text `ODMRP works`.
+-
+-On **overlay-mesh**: IPsec tunnel overlay (no IP multicast). Logical neighbors come from the address book; every TX is **unicast over each current tunnel** via `NeighborSender`. Legend shows tunnel peers vs FG; SUPER marks the ground staging node. Headless proof:
+-
+-```bash
+-python3 scripts/demo_overlay_unicast.py
+-```
+-
+-Gateway DataPlan (super-node 0): `GET /api/gateway` shows connected tunnels + dissemination rules; `POST /api/gateway/products` stages an OMS product and announces `product_meta`/`product_loc` only to DataPlan destinations over active tunnels. Disconnects prune destinations via `POST /api/gateway/tick`.
+-
+-JREAP-A SA feed: after overlay-mesh settles, `POST /api/sa-feed/interest` with `{ "node_id": 3, "product_type": "Link16-JREAP-A" }` mints a ProductLocation if authorized; `POST /api/sa-feed/pump` moves mock SA bytes over tunnels. FG forwarders consume without a second endpoint connection (`GET /api/sa-feed`).
+-
+-## Headless scenario
+-
+-```bash
+-cd backend
+-PYTHONPATH=. python3 -m odmrp_sim.cli basic-mesh --trace ../traces/basic-mesh.jsonl
+-```
+-
+-## What to try in the UI
+-1. On **dynamic-mesh**, click a **NAT** node — inspector shows `impl: native` and a live log tail of NDJSON IPC.
+-2. Click **Run** — waypoint mobility moves nodes **4 / 7 / 12 / 14** and mesh links rewire.
+-3. Switch Scenario to **basic-mesh** for the small ring; click node **1** for routes / FG.
+-4. Send another text from Messaging; delivery report lists receivers from the trace.
+-5. **Reset** reloads the currently selected scenario from a clean seed.
+-
+-## Screenshots
+-
+-`dynamic-mesh` overview (16 nodes, NAT badges, Trace):
+-
+-![Loaded dynamic-mesh](docs/walkthrough/walkthrough_01_loaded_basic_mesh.png)
+-
+-Native node **5** inspector with live NDJSON log:
+-
+-![Native inspector](docs/walkthrough/walkthrough_02_inspector_node1.png)
+-
+-![Native log close-up](docs/walkthrough/walkthrough_02b_native_log.png)
+-
+-After sending a text message:
+-
+-![After send](docs/walkthrough/walkthrough_03_after_send.png)
+-
+-Receiver **15** inbox:
+-
+-![Receiver inbox](docs/walkthrough/walkthrough_04_receiver_inbox.png)
+-
+-Trace panel filtered to `deliver`:
+-
+-![Trace deliver filter](docs/walkthrough/walkthrough_05_trace_panel.png)
+-
+-Trace close-up:
+-
+-![Trace close-up](docs/walkthrough/walkthrough_05b_trace_closeup.png)
+-
+-Messaging + Trace strip:
+-
+-![Messaging and Trace](docs/walkthrough/walkthrough_05c_messaging_and_trace.png)
+-
+-Classic `basic-mesh` ring:
+-
+-![basic-mesh](docs/walkthrough/walkthrough_06_basic_mesh.png)
+-
+-Regenerate captures (API on :8000, Vite on :5173):
+-
+-```bash
+-cd frontend && node scripts/capture_ui_screenshots.mjs
+-```
+-
+-## Tests
+-
+-```bash
+-cd backend
+-PYTHONPATH=. python3 -m pytest -q
+-```
+diff --git c/backend/odmrp_sim/model/params.py w/backend/odmrp_sim/model/params.py
+index d07cba8..b2e8e9d 100644
+--- c/backend/odmrp_sim/model/params.py
++++ w/backend/odmrp_sim/model/params.py
+@@ -23,6 +23,10 @@ class ProtocolParams:
+     fg_scope: FgScope = "group"
+     chunk_size: int = 1024
+ 
++    def validate(self) -> None:
++        if self.fg_timeout < self.route_refresh_interval:
++            raise ValueError("fg_timeout must be greater than or equal to route_refresh_interval")
++
+     def to_dict(self) -> dict[str, Any]:
+         return asdict(self)
+ 
+diff --git c/backend/odmrp_sim/services/scenarios.py w/backend/odmrp_sim/services/scenarios.py
+index bcf7cc7..51f27be 100644
+--- c/backend/odmrp_sim/services/scenarios.py
++++ w/backend/odmrp_sim/services/scenarios.py
+@@ -54,6 +54,7 @@ def load_scenario(engine: SimulationEngine, path: Path | str, messaging=None) ->
+     data = yaml.safe_load(path.read_text())
+     seed = int(data.get("seed", 42))
+     params = ProtocolParams.from_dict(data.get("params"))
++    params.validate()
+     engine.reset(seed=seed, params=params)
+     engine.topology.default_range = float(data.get("range", 130))
+     engine.scenario = data.get("name", path.stem)
+diff --git c/backend/tests/unit/test_protocol_params_defaults.py w/backend/tests/unit/test_protocol_params_defaults.py
+index f875145..4b2d849 100644
+--- c/backend/tests/unit/test_protocol_params_defaults.py
++++ w/backend/tests/unit/test_protocol_params_defaults.py
+@@ -2,7 +2,12 @@
+ 
+ from __future__ import annotations
+ 
++from pathlib import Path
++
++import pytest
++
+ from odmrp_sim.model.params import ProtocolParams
++from odmrp_sim.services.scenarios import load_scenario
+ 
+ 
+ def test_protocol_params_prototype_defaults() -> None:
+@@ -16,3 +21,24 @@ def test_protocol_params_prototype_defaults() -> None:
+     assert p.jr_delay == 0.025
+     assert p.fg_scope == "group"
+     assert p.chunk_size == 1024
++
++
++def test_protocol_params_validate_accepts_equal_or_longer_fg_timeout() -> None:
++    ProtocolParams(route_refresh_interval=3.0, fg_timeout=3.0).validate()
++    ProtocolParams(route_refresh_interval=3.0, fg_timeout=9.0).validate()
++
++
++def test_protocol_params_validate_rejects_short_fg_timeout() -> None:
++    with pytest.raises(ValueError, match="fg_timeout"):
++        ProtocolParams(route_refresh_interval=3.0, fg_timeout=2.99).validate()
++
++
++def test_scenario_load_rejects_invalid_protocol_params(tmp_path: Path) -> None:
++    scenario = tmp_path / "invalid.yaml"
++    scenario.write_text(
++        "params:\n  route_refresh_interval: 3.0\n  fg_timeout: 2.0\n",
++        encoding="utf-8",
++    )
++
++    with pytest.raises(ValueError, match="fg_timeout"):
++        load_scenario(object(), scenario)  # type: ignore[arg-type]
+diff --git c/beads.md w/beads.md
+deleted file mode 100644
+index 6e363ce..0000000
+--- c/beads.md
++++ /dev/null
+@@ -1,8 +0,0 @@
+-# Beads roadmap
+-
+-Production / multi-language validation items live under epic `odmrp-azt`.
+-
+-```bash
+-bd list --parent odmrp-azt
+-bd show odmrp-azt
+-```
+diff --git c/design.md w/design.md
+deleted file mode 100644
+index 05cbb48..0000000
+--- c/design.md
++++ /dev/null
+@@ -1,55 +0,0 @@
+-# Design
+-
+-## Architecture (one glance)
+-
+-Svelte UI ↔ FastAPI (SimulationEngine, NodeHost, EventBus) ↔ per-node `ODMRPNode` implementations. Simulator owns transmission, time, and tracing.
+-
+-## Key decisions
+-
+-### Single-process simulation
+-**Choice**: One Python process for all nodes and topology.
+-**Reason**: Deterministic tests and trivial WebSocket push. Roadmap: `odmrp-faw`, `odmrp-32m`.
+-
+-### Distance-based connectivity
+-**Choice**: Symmetric unit-disk neighbors (distance ≤ range).
+-**Reason**: Matches classic MANET papers and the UI.
+-
+-### Soft-state timers with simulation clock
+-**Choice**: All protocol timers advance on the simulation clock, not wall-clock.
+-**Reason**: Deterministic, fast tests. Defaults: `ProtocolParams` in `odmrp_sim.model.params` (enforced by unit tests).
+-
+-### ADR-001 — Canonical identifiers
+-**Choice**: `NodeId = int`; `GroupId = str`; one per-source `uint32` sequence space with RFC 1982 freshness (`odmrp_sim.protocol.seqnum`).
+-**Reason**: Shared counter matches the draft's "Join Query is a data packet with a header". Bead `odmrp-e47`.
+-
+-### ADR-002 — Join Query piggyback
+-**Choice**: Hybrid: piggyback JQ on queued data; else standalone empty-payload JQ. Trace `kind=JOIN_QUERY` with `piggybacked: bool`.
+-**Reason**: Matches draft §3.1 / ns-2 style. Bead `odmrp-4i9`.
+-
+-### ADR-003 — Forwarding Group table scope
+-**Choice**: Key FG by `group` (default). Param `fg_scope: "group" | "source_group"`.
+-**Reason**: Draft §3.6.2. Bead `odmrp-1wq`.
+-
+-### ADR-004 — Join Reply table form
+-**Choice**: JR is a table of `(Sender, NextHop[, RET])` with R/F flags; intermediate nodes rebuild and broadcast once per refresh when new.
+-**Reason**: Required for multi-source. Bead `odmrp-3fq`.
+-
+-### ADR-005 — ODMRPNode interface
+-**Choice**: Time-driven, pure-output protocol; simulator owns TX and tracing. Normative surface: `odmrp_sim.protocol.interface.ODMRPNode` (seven ops). Same ops are the NDJSON IPC contract.
+-**Reason**: External C++/Rust nodes need explicit time/timers. Bead `odmrp-e7x`.
+-
+-### ADR-006 — Trace / event schema v1
+-**Choice**: JSON-lines envelope `t, seq, node, kind` with kinds `tx|rx|drop|state.*|timer|deliver|transfer|topology|sim`. Order key `(t, seq)`.
+-**Reason**: One event surface for UI, tests, and multi-impl diffs. Bead `odmrp-0e3`.
+-
+-### ADR-007 — Frontend rendering
+-**Choice**: Svelte 5 + plain SVG. Do **not** use vis-network. Graph is dumb; positions come from the WebSocket store.
+-**Reason**: Simulator owns positions. Bead `odmrp-4z9`.
+-
+-## Messaging
+-
+-Text = one (or few) packets. Files = fixed-size chunks (`ProtocolParams.chunk_size`) with transfer-id / index / total.
+-
+-## Out of scope (beads)
+-
+-Unidirectional links, JR aggregation, mobility prediction, full RFC 5444, multi-machine deploy — see `bd list --parent odmrp-azt`.
+diff --git c/docs/architecture/README.md w/docs/architecture/README.md
+deleted file mode 100644
+index 07a6fb9..0000000
+--- c/docs/architecture/README.md
++++ /dev/null
+@@ -1,10 +0,0 @@
+-# Architecture
+-
+-Normative types and interfaces live in code:
+-
+-- Packets / state: `backend/odmrp_sim/model/`
+-- Protocol surface: `backend/odmrp_sim/protocol/interface.py`
+-- Engine / medium: `backend/odmrp_sim/sim/`
+-- ADRs: `design.md`
+-
+-Historical C4/sequence markdown was removed from the agent-facing surface; recover from git history if needed for human diagrams.
+diff --git c/docs/external-node-contract.md w/docs/external-node-contract.md
+deleted file mode 100644
+index a5c4f60..0000000
+--- c/docs/external-node-contract.md
++++ /dev/null
+@@ -1,46 +0,0 @@
+-# External node contract (ADR-005 / roadmap `odmrp-dn0`)
+-
+-An external ODMRP binary (minimal **Java reference** first; later C++/Rust) speaks **NDJSON over stdio**. One request in flight at a time; every request gets exactly one reply.
+-
+-Behavioural requirements for the Java reference: `specs/java-reference/spec.md`.
+-
+-## Lifecycle
+-1. Host spawns process with `configure` as the first message.
+-2. Host calls `set_membership` / `originate` / `receive` / `advance` as the simulator progresses.
+-3. Host reads `next_timer` to know when to call `advance` again.
+-4. On reset, host kills the process (or sends `shutdown`).
+-
+-## Messages (host → node)
+-
+-```json
+-{"op":"configure","id":1,"node_id":4,"params":{...},"rng_seed":1234}
+-{"op":"set_membership","id":2,"group":"demo","member":true,"now":1.0}
+-{"op":"originate","id":3,"group":"demo","payload_b64":"...","now":1.0}
+-{"op":"receive","id":4,"packet":{...},"previous_hop":1,"now":1.002}
+-{"op":"advance","id":5,"now":1.025}
+-{"op":"next_timer","id":6}
+-{"op":"get_state","id":7}
+-{"op":"shutdown","id":8}
+-```
+-
+-## Replies (node → host)
+-
+-```json
+-{"id":1,"ok":true}
+-{"id":3,"ok":true,"packets":[{...}]}
+-{"id":6,"ok":true,"at":4.0}
+-{"id":7,"ok":true,"state":{...}}
+-{"id":4,"ok":false,"error":"malformed packet"}
+-```
+-
+-`packets` use the same `Packet.to_dict()` schema as the Python reference (`docs/architecture/03-data-model-and-interfaces.md`).
+-
+-## Conformance checklist
+-- [x] Deterministic given the same `rng_seed` and call sequence
+-- [x] `advance(now)` fires every timer with `due <= now` in due order
+-- [x] Duplicate `(source, seq)` Join Queries are dropped with no state change
+-- [x] FG keyed by group (unless `fg_scope=source_group`)
+-- [x] Join Reply is a table; once-per-refresh suppression when the table is unchanged
+-- [x] Trace-comparable: identical `(kind, node, payload)` stream vs Python on `basic-mesh` with jitter 0
+-
+-First conforming implementation: `java-node/` (`java -jar java-node/dist/odmrp-java-node.jar`), driven by `ExternalProcessNode` (`odmrp_sim.protocol.external_node`).
+diff --git c/docs/mockups/README.md w/docs/mockups/README.md
+deleted file mode 100644
+index e098234..0000000
+--- c/docs/mockups/README.md
++++ /dev/null
+@@ -1,74 +0,0 @@
+-# Notional display mockups
+-
+-Wireframes for the Svelte frontend (Phase 5 beads `odmrp-2q8` … `odmrp-5y1`). They are deliberately low-fidelity: layout, information architecture and data bindings are normative; colours and typography are placeholders. Every value shown comes from the basic-mesh fixture at `t = 4.25 s` (see `../sequences/01-mesh-formation.md`), so the screens can be compared with the trace when the UI is built.
+-
+-| # | Screen | File | Primary bead |
+-|---|---|---|---|
+-| 1 | Network view (main screen) | `01-network-view.svg` | `odmrp-ey7`, `odmrp-g22`, `odmrp-huq` |
+-| 2 | Node inspector (Tables tab) | `02-node-inspector.svg` | `odmrp-ak4` |
+-| 3 | Messaging panel + delivery report | `03-messaging-panel.svg` | `odmrp-5y1` |
+-| 4 | Trace timeline | `04-trace-timeline.svg` | `odmrp-huq`, `odmrp-hbl` |
+-
+-## 1. Network view
+-
+-![Network view](01-network-view.svg)
+-
+-Regions and bindings:
+-
+-| Region | Shows | Data source | Interaction |
+-|---|---|---|---|
+-| Toolbar | scenario picker, Run / Pause / Step, speed, sim clock, mode badge, Params, Trace download | `sim` frame, `GET /api/network` | `POST /api/sim/*`, `PUT /api/sim/speed`, `POST /api/network/scenario` |
+-| Session panel | selected (source, group) session; countdown to the source's next Join Query | `NodeState.sessions[].next_refresh_at` of the source | choose which session drives highlighting |
+-| Legend | visual encoding (below) | static | — |
+-| Canvas | nodes at simulated positions, links, mesh links, FG halos, member rings, source square, range circle of the selected node, packets in flight, drop marks, badges | `topology`, `nodes`, `tx/rx/drop` events | drag = move node (`PUT /api/nodes/{id}/position`), click = select, shift-click = make source, wheel = zoom |
+-| Inspector summary | the selected node's groups, FG countdown, routing table, cache size, inbox, membership pending state | `GET /api/nodes/{id}` + `node` frames | Join / Leave, Send from here, Make source, Remove, Open full inspector |
+-| Events | filterable tail of the trace | `events` frames (ring buffer) | filter chips, follow toggle, click row → select node / packet |
+-
+-Visual encoding (also the legend):
+-
+-| Element | Encoding | Rationale |
+-|---|---|---|
+-| Source | filled blue square | distinct shape so it reads even when it is also FG/member |
+-| Group member | green ring | receivers are "ringed in" |
+-| Forwarding-group node | amber halo whose opacity is proportional to remaining `expires_at − t` | soft state is visible as it decays; a refresh snaps it back to full |
+-| Mesh link | thick amber segment between two nodes that are both in {source} ∪ FG ∪ members **and** neighbours | shows the forwarding mesh as a subgraph without implying tree structure |
+-| Join Query / Join Reply / Data | purple / teal / orange dot travelling from `tx` node to `rx` node over the hop delay | one colour per packet kind, consistent across all four screens |
+-| Drop | red × at the receiving node for ~300 ms with the reason beneath | makes "duplicate" and "not FG" suppression visible instead of silent |
+-| Pending membership | dashed green ring | the node joined but has not yet answered a Join Query (F-05 in the review) |
+-
+-## 2. Node inspector
+-
+-![Node inspector](02-node-inspector.svg)
+-
+-A modal/drawer version of the right-hand summary with four tabs. The *Tables* tab is the one that matters for protocol work: it shows exactly the draft's three tables (routing, forwarding group, message cache) plus the prototype's two bookkeeping structures (group membership state, Join Reply suppression). The right column shows the node's armed timers, the network-wide protocol parameters, per-kind counters, and the raw `NodeState` JSON as served by `GET /api/nodes/{id}` so a developer can paste it into a test.
+-
+-Every row that carries an expiry renders a countdown bar; bars are driven by sim time (they stop when paused).
+-
+-## 3. Messaging panel
+-
+-![Messaging panel](03-messaging-panel.svg)
+-
+-Compose (text or file) bound to a source node and a group, with an inline hint of who would receive it now (members, FG set, session state). The outbox lists each injected message/transfer with a live receiver count; selecting one opens the delivery report built from the trace (`odmrp-o8u`): per-receiver arrival time, hop count, path (clickable → highlighted on the canvas), latency and duplicate copies seen. Transfers add a per-receiver progress bar and the `missing` chunk list; partial transfers are shown honestly rather than hidden (F-15).
+-
+-## 4. Trace timeline
+-
+-![Trace timeline](04-trace-timeline.svg)
+-
+-A swim-lane view of the JSONL trace — one lane per node, one marker per event, amber bands for FG state, dashed verticals at every Join Query origination. The cursor is synchronised with the sim clock; clicking a marker shows the full event and explains *why* (the example explains a `not_fg` drop). The **Diff run…** action loads a second trace (e.g. a run with node 4 implemented in Rust) and overlays the first divergence — this is the UI face of roadmap bead `odmrp-izv`.
+-
+-## Layout notes for implementation
+-
+-- Breakpoints: ≥ 1280 px three-column (as drawn); 960–1279 px the inspector collapses into a drawer; < 960 px the event log becomes a tab.
+-- All panels are resizable splitters; the canvas keeps a fixed aspect so positions stay comparable with the scenario file's coordinate space.
+-- Colours above must pass WCAG AA on white; the amber halo is decorative and always paired with the `FG` text badge.
+-- Nothing in the UI computes protocol state; if a value cannot be read from `NodeState` or an event, it is a backend gap to fix (add it to the schema), not a frontend derivation.
+-
+-## IxDF network-status strip (shipped)
+-
+-The live UI adds a compact **Network status** band under the toolbar (visibility of system status): connection, mode, clock, scenario, mesh health (idle / forming / established / expiring), node & link counts, members, FG set + soft-state countdown, next Join Query, packets in flight, deliveries, drops (dup / !fg), and last event. Labels and icons accompany colour so meaning is not colour-only.
+-
+-## Regenerating previews
+-
+-```bash
+-rsvg-convert -w 1280 docs/mockups/01-network-view.svg -o /tmp/01.png
+-```
+diff --git c/docs/overlay-ipsec-sketch.md w/docs/overlay-ipsec-sketch.md
+deleted file mode 100644
+index 9717528..0000000
+--- c/docs/overlay-ipsec-sketch.md
++++ /dev/null
+@@ -1,92 +0,0 @@
+-# IPsec tunnel overlay — protocol sketch
+-
+-Ponytail design for ODMRP without native IPv4 multicast/broadcast.
+-
+-## Neighbor-send (sole TX boundary)
+-
+-All ODMRP TX (JQ / JR / DATA) goes through one primitive:
+-
+-```text
+-NeighborSender.neighbor_send(sender, packet, now)
+-  → for each UnicastHop in NeighborProvider.hops_of(sender):
+-       schedule one unicast delivery (sim) / one tunnel send (real later)
+-```
+-
+-`Medium` is a thin façade; `NodeHost._tx_all` calls only `medium.neighbor_send`.
+-"Broadcast to neighbors" means: loop the current neighbor set and unicast the
+-same packet once per active peer. Trace `tx` carries:
+-
+-- `mode: "unicast_over_neighbors"`
+-- `neighbors: [peer_id, …]`
+-- `unicasts: [{peer_id, tunnel_endpoint}, …]`
+-
+-Providers:
+-
+-| Mode | Provider | Peer set |
+-| --- | --- | --- |
+-| `radio` | `TopologyNeighborProvider` | unit-disk RF (still unicast-per-peer) |
+-| `tunnel` | `AddressBookNeighborProvider` | address-book soft-state tunnels |
+-| `hybrid` | `HybridNeighborProvider` | logical if present, else RF |
+-
+-Protocol algorithms are unchanged: reverse-path learning, Join Reply → FG flag,
+-duplicate cache, FG-scoped pure DATA. Only the wire primitive is neighbor-send.
+-
+-## Address book
+-
+-`fixtures/overlay/address-book.json` — Commlink-inspired entries:
+-
+-- capabilities (`is_super_node`, `can_stage_products`, …)
+-- `tunnel_endpoint` (e.g. `ipsec://10.8.0.1:500`)
+-- `neighbors[]` with status / priority / reason / expires_at (soft-state)
+-- import/export of edge lists via `/api/address-book/export|import/neighbors`
+-
+-Sparse by design: source 0 tunnels only to relays 1 and 2 (not a full mesh);
+-far receiver 5 has no direct tunnel to 0.
+-
+-## OMS data plan + gateway dissemination
+-
+-`fixtures/overlay/data-plan.json`:
+-
+-- `data_text` → ODMRP DATA (AppPayload text)
+-- `data_product` → ProductMetadata + ProductLocation (uri, mime, expiration, staging_node, tunnel_endpoint)
+-- `dissemination[]` → `(product_type, optional source_node) → destinations[]` (mission map)
+-- endpoints resolved from the address book
+-
+-Gateway (super-node) path — local only:
+-
+-1. **DataPlanStore** (in-memory; replaceable) holds the active plan.
+-2. On product available → evaluate destinations → emit `product_meta` + `product_loc` AppPayloads.
+-3. TX via `NeighborSender.neighbor_send_to` (filtered unicast over active tunnels).
+-4. Announcement packets use `ttl=1` so FG rebroadcast does not redistribute them.
+-5. **ConnectedNodeMonitor** tracks gateway tunnels; on disconnect, prunes destinations and subsequent disseminations respect the new set.
+-
+-API: `GET/PUT /api/data-plan`, `GET /api/gateway`, `POST /api/gateway/tick`, `POST /api/gateway/products`.
+-
+-## JREAP-A / SA feed
+-
+-1. Node → `POST /api/sa-feed/interest` `{node_id, product_type: "Link16-JREAP-A"}` (no tunnel/FG side effects).
+-2. Gateway checks DataPlan destinations; if authorized, mints ProductLocation at thin endpoint URI (`mock://…` or `tcp://host:port/Link16-JREAP-A`).
+-3. Gateway alone opens the endpoint; pumps `sa_chunk` frames over tunnels via `neighbor_send_to`.
+-4. FG forwarders **consume locally and relay** the same bytes; `opened_endpoint` stays false (no second connection).
+-5. Monitor prune removes leaf subscriptions for disconnected destinations.
+-
+-`GET /api/sa-feed`, `POST /api/sa-feed/pump` — status and manual pump for the prototype.
+-
+-## Super-node overlay
+-
+-Ground / high-capability nodes push:
+-
+-1. neighbor recommendations (pruned by `max_neighbors` + preference)
+-2. membership updates
+-3. data-plan fragments + staging product hints
+-
+-Policy knobs: `max_neighbors`, `preference` (`geo`|`capability`|`priority`|`mixed`), `refresh_interval`, `soft_state_ttl`.
+-
+-## Scenario + visualization
+-
+-`scenarios/overlay-mesh.yaml` wires tunnel mode + fixtures + join/text script.
+-UI draws RF links, logical tunnel peers, SUPER markers, and FG membership
+-separately so tunnels vs FG mesh are visible.
+-
+-Later the same `NeighborSender` boundary can bind to simulated radio or real
+-IPsec tunnel sockets without changing JQ/JR/FG/dup-cache logic.
+diff --git c/proposal.md w/proposal.md
+deleted file mode 100644
+index 8b874c1..0000000
+--- c/proposal.md
++++ /dev/null
+@@ -1,10 +0,0 @@
+-# Proposal: ODMRP Python Prototype
+-
+-## Why
+-Faithful, observable Python ODMRP prototype (Join Query / Join Reply, FG mesh, soft-state) with a minimal in-repo Java reference behind the same `ODMRPNode` interface for differential testing. Dual purpose: learning/demo vehicle and future multi-language harness.
+-
+-## Out of scope (initial)
+-Real PHY, full mobility models, auth/encryption, multi-process deploy.
+-
+-## Success
+-UI can form a mesh and deliver multicast; executable BDD covers core flows; `ODMRPNode` stays the external-impl seam. Details: `design.md`, `specs/`, `DEMO.md`.
+diff --git c/specs/java-reference/spec.md w/specs/java-reference/spec.md
+deleted file mode 100644
+index efadc41..0000000
+--- c/specs/java-reference/spec.md
++++ /dev/null
+@@ -1,41 +0,0 @@
+-# Java ODMRP Reference Capability
+-
+-## Overview
+-
+-A **minimal Java reference** implements the same ADR-005 `ODMRPNode` contract as the Python node (`configure`, `set_membership`, `originate`, `receive`, `advance`, `next_timer`, `get_state`) so the simulator can run differential tests: same scenario, same seed, compare FG sets, delivery sets, and compact traces.
+-
+-This is the first-party cross-language baseline for the harness. It is intentionally small (Join Query flood + reverse-path learning + Join Reply FG mesh + soft-state + FG-scoped data forward). It does **not** require RFC 5444 for the first cut; packets use the same JSON `Packet.to_dict()` schema as Python over the NDJSON stdio IPC in `docs/external-node-contract.md`. RFC 5444 remains a later roadmap item (`odmrp-32m`) once behaviour matches.
+-
+-Protocol behaviour MUST match `specs/odmrp/spec.md` and the Python reference defaults in `ProtocolParams` (3 s refresh, 9 s FG/route timeout, FG keyed by group, JR table form, piggybacked JQ).
+-
+-White-paper / draft references for expected behaviour: Lee, Gerla, Chiang, *On-Demand Multicast Routing Protocol*, WCNC 1999; Lee, Su, Gerla, MONET 2002; draft-ietf-manet-odmrp-02/-04; E-ODMRP timer defaults (Oh, Park, Gerla, 2008).
+-
+-## ADDED Requirements
+-
+-### Requirement: Java node implements the ODMRPNode operations
+-A Java process SHALL expose the seven ADR-005 operations over NDJSON-on-stdio (or an equivalent in-process JNI/bridge used only in tests), returning packets as JSON objects compatible with Python `Packet.to_dict()` / `from_dict()`.
+-
+-
+-
+-### Requirement: Java protocol matches Python on core ODMRP flows
+-For identical `ProtocolParams` with `jq_jitter = 0` and `jr_delay = 0`, a Java node SHALL produce the same control-plane outcomes as `PythonODMRPNode` for Join Query processing, reverse-path install, Join Reply / FG membership, soft-state expiry, and FG-scoped data forwarding as specified in `specs/odmrp/spec.md`.
+-
+-
+-
+-
+-
+-
+-### Requirement: Soft-state timers are driven by advance and next_timer
+-Java nodes SHALL arm FG, route, Join Reply delay, and source refresh timers and fire them only through `advance(now)`, reporting the next due time via `next_timer()`.
+-
+-
+-
+-### Requirement: Differential testing against the Python reference
+-The harness SHALL run the same scenario with (a) all-Python nodes and (b) all-Java nodes (and optionally a mixed assignment) and compare FG membership, delivery sets, and a compact trace projection.
+-
+-
+-
+-
+-### Requirement: Java packaging is runnable by the host
+-The Java reference SHALL be buildable and launchable as a single process per node (jar or `java -cp … Main`) suitable for `ExternalProcessNode` and later a Docker appliance.
+-
+diff --git c/specs/messaging/spec.md w/specs/messaging/spec.md
+deleted file mode 100644
+index e361acd..0000000
+--- c/specs/messaging/spec.md
++++ /dev/null
+@@ -1,18 +0,0 @@
+-# Messaging and File Transfer Capability
+-
+-## Overview
+-Users (or tests) can inject text messages or files into a source node destined for a multicast group. The ODMRP layer delivers them to all current group members via the forwarding mesh. File transfers are chunked and reassembled at receivers.
+-
+-## ADDED Requirements
+-
+-### Requirement: Text message can be sent to a multicast group
+-The system SHALL allow a source node to send a text message to a named multicast group. All current members of that group that are reachable via the ODMRP mesh SHALL receive the message.
+-
+-
+-### Requirement: File can be transferred to a multicast group
+-The system SHALL allow a source to send a file (up to a prototype limit, e.g. 1 MB) to a multicast group. Receivers SHALL reassemble the file and make it available for download.
+-
+-
+-### Requirement: Delivery status is observable
+-The system SHALL report, for each injected message or file transfer, which receivers successfully obtained it and the path(s) taken (for debugging).
+-
+diff --git c/specs/odmrp/spec.md w/specs/odmrp/spec.md
+deleted file mode 100644
+index 0cb72bf..0000000
+--- c/specs/odmrp/spec.md
++++ /dev/null
+@@ -1,30 +0,0 @@
+-# ODMRP Protocol Capability
+-
+-## Overview
+-
+-Mesh-based soft-state multicast: sources flood Join Queries; receivers and reverse-path intermediates form the Forwarding Group; state expires on timers. Reference: IETF ODMRP drafts / UCLA papers.
+-
+-Executable coverage: `backend/tests/bdd/features/` and `backend/tests/unit/`. Defaults: `ProtocolParams`.
+-
+-## Requirements
+-
+-### Source initiates Join Query when it has data
+-The system SHALL cause a multicast source with pending data to originate a Join Query (piggybacked when data is queued, else standalone empty-payload with JQ header — ADR-002) carrying group id, source id, and a monotonically increasing sequence number. While data remains, the source SHALL refresh on `route_refresh_interval`.
+-
+-### Reverse path learning on Join Query
+-Upon a non-duplicate Join Query, a node SHALL record previous hop as next hop toward the source and rebroadcast with TTL decrement when TTL remains positive. Duplicates SHALL be suppressed.
+-
+-### Group members originate Join Reply
+-A multicast group member SHALL originate a Join Reply *table* (ADR-004) with entries `(Sender=source, NextHop=previous hop toward source)`.
+-
+-### Forwarding Group on matching Join Reply
+-A node whose id matches a JR next-hop SHALL join/refresh FG for that *group* (ADR-003) with expiration `now + fg_timeout`, and MAY forward a rebuilt JR upstream when the arrival carries new source information. FG SHALL clear when soft-state expires without refresh.
+-
+-### Data forwarding
+-A node SHALL forward multicast data only if it is an FG member for the group and the packet is not a duplicate (`source, seq` cache). Group members also deliver locally.
+-
+-### Sequence numbers
+-Each source SHALL use one uint32 sequence space for JQ and data (ADR-001). Freshness uses RFC 1982 serial arithmetic (`odmrp_sim.protocol.seqnum`).
+-
+-### Configurable timers
+-The system SHALL expose refresh / FG / route / idle / TTL / jitter parameters via `ProtocolParams`. Defaults are defined and tested in code, not in this document.
+diff --git c/specs/overlay/spec.md w/specs/overlay/spec.md
+deleted file mode 100644
+index f50ae03..0000000
+--- c/specs/overlay/spec.md
++++ /dev/null
+@@ -1,51 +0,0 @@
+-# IPsec Tunnel Overlay Capability
+-
+-## Overview
+-
+-Extend ODMRP to run over an **IPsec tunnel overlay** with no native IPv4 multicast/broadcast. Nodes exchange control and data only via an explicit **neighbor-send** primitive whose peer set comes from an address book (logical tunnels) and/or unit-disk radio topology. Super nodes push neighbor recommendations, membership, and OMS-aligned data-plan fragments; ordinary nodes prune tunnels under policy.
+-
+-Inspired by Commlink-Directory contacts/capabilities and Commlink-Schedule assets; products use open-arsenal OMS-style ProductMetadata + ProductLocation.
+-
+-## ADDED Requirements
+-
+-### Requirement: Address book describes nodes and logical neighbors
+-The system SHALL maintain an address book where every node has capability flags (including `is_super_node`), a tunnel endpoint, and a soft-state neighbor set `(peer_id, tunnel_endpoint, status, priority, reason, expires_at)`. Neighbor relations SHALL be importable and exportable as JSON.
+-
+-
+-
+-### Requirement: Neighbor-send uses logical peers for tunnel mode
+-When overlay mode is `tunnel`, the medium SHALL deliver packets only to active address-book neighbors (not RF unit-disk flood). FG-scoped data forwarding continues to use the same neighbor-send primitive.
+-
+-
+-### Requirement: NeighborSender unicasts over each current tunnel
+-The system SHALL expose an explicit `NeighborSender` (or equivalent) whose `neighbor_send` primitive loops the current neighbor set and schedules one unicast delivery per active tunnel peer. ODMRP Join Query / Join Reply / data forwarding SHALL call only that primitive. Trace `tx` events SHALL record `mode=unicast_over_neighbors` and a per-peer `unicasts` list (peer_id + tunnel_endpoint). There SHALL be no reliance on native IPv4 multicast or link-layer broadcast.
+-
+-
+-
+-### Requirement: OMS-aligned data plan maps messages and products
+-The system SHALL load a data plan that maps short text messages and file products onto ODMRP data messaging, with ProductMetadata and ProductLocation (uri, mime_type, expires_at, staging_node, tunnel_endpoint) resolved against the address book.
+-
+-
+-### Requirement: Super nodes push recommendations that prune neighbors
+-A super node SHALL push neighbor recommendations, membership updates, and optional data-plan fragments. Ordinary nodes SHALL apply recommendations under policy knobs `max_neighbors`, preference, and soft-state TTL, pruning excess tunnels.
+-
+-
+-### Requirement: Visualization shows logical links and super nodes
+-The UI SHALL continue to show RF topology and SHALL optionally draw logical neighbor links and mark super nodes. Recommendation flow MAY be shown as transient overlay events.
+-
+-
+-### Requirement: Gateway DataPlan drives product dissemination
+-The gateway (super-node) SHALL maintain an active DataPlan that maps `(product_type, optional source_node)` to destination node IDs. When a product becomes available, the gateway SHALL evaluate the plan, build OMS ProductMetadata and ProductLocation announcements, and transmit them via destination-filtered neighbor-send (`neighbor_send_to`) over currently active tunnels only (`destinations ∩ connected`). ODMRP Join Query / Join Reply / FG / duplicate-cache SHALL remain unchanged; announcement packets use ttl=1 so FG members do not rebroadcast them. Multi-hop group DATA continues to use the classic FG mesh.
+-
+-
+-### Requirement: Gateway monitor updates DataPlan on connectivity change
+-A gateway-local process SHALL track currently connected tunnel peers, detect connect/disconnect, prune unreachable destinations from the active DataPlan on disconnect, and expose status (connected set, dissemination rules, recent monitor events) for the API/UI. Ordinary ODMRP nodes SHALL not require changes for this monitor.
+-
+-
+-### Requirement: JREAP-A SA feed interest and ProductLocation mint
+-Any node SHALL be able to express interest in product type `Link16-JREAP-A` without creating tunnels or changing FG membership. The gateway SHALL evaluate the active DataPlan; only authorized destinations receive a minted ProductMetadata + ProductLocation whose URI points at a thin (mock) JREAP-A endpoint. Announcements use neighbor-send and may be forwarded by current FG members. ODMRP JQ/JR/FG/dup-cache logic SHALL remain unchanged.
+-
+-
+-### Requirement: Consume-while-forward without a second JREAP connection
+-When SA/JREAP bytes arrive on an upstream tunnel, a node SHALL offer them to a local consumer if it is interested or is an FG forwarder for that product, then relay the same bytes downstream via neighbor-send if forwarding. Each node SHALL keep a per-product record `(upstreamTunnel, consuming, forwarding, downstreamTunnels)`. A node SHALL never open a second connection to the ProductLocation endpoint for a product it is already receiving or forwarding. Pruned destinations SHALL lose leaf subscriptions; relay paths for remaining nodes remain.
+-
+diff --git c/specs/simulation/spec.md w/specs/simulation/spec.md
+deleted file mode 100644
+index 3e5b999..0000000
+--- c/specs/simulation/spec.md
++++ /dev/null
+@@ -1,34 +0,0 @@
+-# Simulation Capability
+-
+-## Overview
+-A single-process discrete-event simulation of a MANET in which nodes have 2D positions, a configurable radio range, and ODMRP instances. Connectivity is determined by distance ≤ range. The simulator advances time, delivers packets only to currently reachable neighbors, and exposes state for visualization and testing.
+-
+-## ADDED Requirements
+-
+-### Requirement: Nodes have positions and radio range
+-The system SHALL allow creation of nodes with unique IDs, 2D coordinates, and a shared or per-node radio range.
+-
+-
+-
+-### Requirement: Packet delivery respects current topology
+-When a node transmits a packet (broadcast), the simulator SHALL deliver a copy only to nodes that are currently neighbors.
+-
+-
+-### Requirement: Simulation time can be advanced
+-The system SHALL support both continuous real-time mode and stepped discrete-event mode so that tests can control exactly when timers fire.
+-
+-
+-### Requirement: Scenario load schedules script without advancing time
+-Loading a scenario SHALL create nodes, overlay, and data plan, schedule scripted operations on the discrete-event scheduler, and leave the engine paused at t=0 with no scripted events executed. Play (or step) SHALL advance time at the configured speed and execute script ops when simulation time reaches their `at` values. Reset SHALL pause, clear engine state, reload the current scenario at t=0, and leave the UI ready to play again.
+-
+-
+-
+-
+-### Requirement: Node state is observable
+-The system SHALL expose, for every node, its current routing table, forwarding group memberships, group memberships, and recent packet log.
+-
+-
+-### Requirement: Optional Markov RF link model
+-A scenario MAY declare a `link_model` block of type `markov` that periodically re-evaluates each geometrically eligible undirected radio pair with a nested stay/re-eval state machine. Probabilities and interval SHALL be configurable. While a pair is DOWN the topology SHALL treat it as disconnected (no neighbor-send over that hop) and emit `link_down` / `link_up` when the active set changes. The process SHALL be deterministic for a fixed seed.
+-
+-
+diff --git c/specs/test-harness/spec.md w/specs/test-harness/spec.md
+deleted file mode 100644
+index 8a7c9e8..0000000
+--- c/specs/test-harness/spec.md
++++ /dev/null
+@@ -1,22 +0,0 @@
+-# Test Harness Capability
+-
+-## Overview
+-
+-The node seam is the ADR-005 `ODMRPNode` interface (`configure`, `set_membership`, `originate`, `receive`, `advance`, `next_timer`, `get_state`). See `design.md` and `docs/architecture/03-data-model-and-interfaces.md` §3.3.
+-
+-The prototype is structured so that the Python ODMRP implementation can later be replaced (node-by-node or entirely) by external implementations. The **first external language is a minimal Java reference** that implements the same `ODMRPNode` operations for differential testing (`specs/java-reference/spec.md`). C++ and Rust remain roadmap targets. The simulator owns topology, timing, and packet delivery; external nodes communicate via the NDJSON stdio contract in `docs/external-node-contract.md`.
+-
+-## ADDED Requirements
+-
+-### Requirement: Protocol logic is isolated behind an interface
+-Each node’s ODMRP state machine SHALL be accessible through a narrow interface (receive, originate, get_state, etc.) so that an alternative implementation can be substituted.
+-
+-
+-
+-### Requirement: Trace of all control and data events is available
+-The system SHALL emit a structured trace (JSON lines or similar) of every Join Query, Join Reply, data packet, and state change so that external implementations can be validated against the Python reference.
+-
+-
+-### Requirement: Deterministic replay is possible
+-Given the same initial topology, node positions, and sequence of injected messages, the simulation SHALL produce identical traces (except for intentionally randomized jitter).
+-
+diff --git c/specs/visualization/spec.md w/specs/visualization/spec.md
+deleted file mode 100644
+index 067d322..0000000
+--- c/specs/visualization/spec.md
++++ /dev/null
+@@ -1,26 +0,0 @@
+-# Visualization Capability
+-
+-## Overview
+-A Svelte frontend that displays the simulated network as an interactive graph, shows protocol state (FG membership, group membership), and animates control and data traffic.
+-
+-## ADDED Requirements
+-
+-### Requirement: Nodes and links are rendered
+-The frontend SHALL render each node at its simulated position and draw edges between currently neighboring nodes.
+-
+-
+-### Requirement: Forwarding Group membership is visually distinguished
+-Nodes that currently belong to the Forwarding Group for the selected (source, group) SHALL be visually highlighted (e.g. different color or badge).
+-
+-
+-### Requirement: Live traffic can be observed
+-The frontend SHALL animate or log recent Join Query, Join Reply, and data packets so a user can see the mesh form and data flow.
+-
+-
+-### Requirement: User can control the simulation from the UI
+-The frontend SHALL allow a user to:
+-- Add/remove nodes or move them
+-- Select a source and join/leave groups from nodes
+-- Inject a text message or upload a small file
+-- Pause/resume or step the simulation
+-
+diff --git c/tasks.md w/tasks.md
+deleted file mode 100644
+index 5a0e857..0000000
+--- c/tasks.md
++++ /dev/null
+@@ -1,10 +0,0 @@
+-# Tasks
+-
+-Implementation work is tracked in Beads, not this file.
+-
+-```bash
+-bd ready
+-bd list --parent odmrp-azt
+-```
+-
+-Capability specs: `specs/`. Design ADRs: `design.md`. Executable BDD: `backend/tests/bdd/`.
+
+---STATUS---
+ D .agents/skills/beads/SKILL.md
+ D .agents/skills/beads/agents/openai.yaml
+ D .cursor/rules/beads.mdc
+ M AGENTS.md
+ D CLAUDE.md
+ D DEMO.md
+ M backend/odmrp_sim/model/params.py
+ M backend/odmrp_sim/services/scenarios.py
+ M backend/tests/unit/test_protocol_params_defaults.py
+ D beads.md
+ D design.md
+ D docs/architecture/README.md
+ D docs/external-node-contract.md
+ D docs/mockups/README.md
+ D docs/overlay-ipsec-sketch.md
+ D proposal.md
+ D specs/java-reference/spec.md
+ D specs/messaging/spec.md
+ D specs/odmrp/spec.md
+ D specs/overlay/spec.md
+ D specs/simulation/spec.md
+ D specs/test-harness/spec.md
+ D specs/visualization/spec.md
+ D tasks.md
+?? ablation/results/
