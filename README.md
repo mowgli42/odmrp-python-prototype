@@ -74,9 +74,7 @@ docs/
   overlay-ipsec-sketch.md
 fixtures/overlay/          # address-book, data-plan, super-node-push examples
 
-  review/          architecture review + adherence matrix
-  architecture/    C4, component, data-model, state-machine drawings
-  sequences/       sequence diagrams
+  architecture/    pointer to code + ADRs
   mockups/         notional display mockups (SVG)
   implementation-plan.md
   beads/           beads graph plan and key-to-ID map
