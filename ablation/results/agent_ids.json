@@ -1,0 +1,15 @@
+{
+  "timezone": "America/New_York",
+  "model": "gpt-5.6-sol-medium",
+  "replicates": {
+    "A-r1": "bc-0a746369-fb3a-5216-a0c4-c30d8b54e718",
+    "A-r2": "bc-71741856-9c37-53e4-b23f-e6a91b0742d1",
+    "A-r3": "bc-83a9f5ff-56e2-5b39-82af-ff58abbd6ead",
+    "B-r1": "bc-e2366954-635e-54ab-ad38-81c633984352",
+    "B-r2": "bc-c0c509c3-5ae4-542f-9cc9-4c30482fb259",
+    "B-r3": "bc-a3dda223-9d69-53e9-bd24-4e20b183da64",
+    "C-r1": "bc-b837c6a0-9af0-5c50-b58d-11040d6c7bfb",
+    "C-r2": "bc-9c32ded0-547c-50ad-807a-b098e5242f46",
+    "C-r3": "bc-b4399da1-e560-5af7-8031-769e2f66940c"
+  }
+}
