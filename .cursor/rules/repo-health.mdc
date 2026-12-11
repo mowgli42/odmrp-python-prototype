@@ -1,0 +1,15 @@
+---
+description: Repo Health fix-lane constraints (criteria live in pack/criteria.json)
+alwaysApply: true
+---
+
+# Repo Health
+
+Machine-checkable bar: `pack/criteria.json` (human essay: `SUCCESS_CRITERIA.md` in mowgli42/repo-health-loop when present).
+
+## Fix-lane only
+
+- One `[Health]` issue → one focused ready-for-review PR with `Closes #N`.
+- Smallest change that clears the issue Evidence; route via skill description match.
+- Age posture: `<30d` → `graham-bell`; otherwise `ponytail.mdc`. Never drop validation, error handling, security, or accessibility.
+- Secrets: `bash scripts/scan-secrets.sh .` must pass; do not commit private keys.
