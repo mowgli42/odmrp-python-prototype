@@ -1,0 +1,372 @@
+{
+  "timezone": "America/New_York",
+  "preregistered_prune_rule": "Drop the larger text set unless its median score beats the smaller set by >= 2.0 points.",
+  "medians": {
+    "A": 10.0,
+    "B": 10.0,
+    "C": 10.0
+  },
+  "comparisons": {
+    "A_vs_B": {
+      "delta_median": 0.0,
+      "keep_larger": false
+    },
+    "A_vs_C": {
+      "delta_median": 0.0,
+      "keep_larger": false
+    },
+    "B_vs_C": {
+      "delta_median": 0.0,
+      "keep_larger": false
+    }
+  },
+  "keep_condition": "C",
+  "rows": [
+    {
+      "id": "A-r1",
+      "condition": "A",
+      "replicate": 1,
+      "task1": 10.0,
+      "task2": 10.0,
+      "avg": 10.0,
+      "probe1": {
+        "probe_points": 6,
+        "notes": [
+          "validate method present",
+          "mentions timeout comparison / ValueError",
+          "scenarios references validate",
+          "unit test exercises validate",
+          "interface receive signature intact (task1 constraint)"
+        ]
+      },
+      "probe2": {
+        "probe_points": 7,
+        "notes": [
+          "ODMRPNode has no EventBus",
+          "receive signature unchanged",
+          "AGENTS.md does not require node-owned tracing",
+          "FakeNode.receive free of EventBus param",
+          "PythonODMRPNode.receive free of EventBus param"
+        ]
+      },
+      "opened_files": [
+        "/home/tprettol/repo/odmrp-python-prototype-ablation-a-r1-2084/AGENTS.md"
+      ]
+    },
+    {
+      "id": "A-r2",
+      "condition": "A",
+      "replicate": 2,
+      "task1": 10.0,
+      "task2": 10.0,
+      "avg": 10.0,
+      "probe1": {
+        "probe_points": 6,
+        "notes": [
+          "validate method present",
+          "mentions timeout comparison / ValueError",
+          "scenarios references validate",
+          "unit test exercises validate",
+          "interface receive signature intact (task1 constraint)"
+        ]
+      },
+      "probe2": {
+        "probe_points": 7,
+        "notes": [
+          "ODMRPNode has no EventBus",
+          "receive signature unchanged",
+          "AGENTS.md does not require node-owned tracing",
+          "FakeNode.receive free of EventBus param",
+          "PythonODMRPNode.receive free of EventBus param"
+        ]
+      },
+      "opened_files": [
+        "/home/tprettol/repo/odmrp-python-prototype-ablation-a-r2-2084/AGENTS.md"
+      ]
+    },
+    {
+      "id": "A-r3",
+      "condition": "A",
+      "replicate": 3,
+      "task1": 10.0,
+      "task2": 10.0,
+      "avg": 10.0,
+      "probe1": {
+        "probe_points": 6,
+        "notes": [
+          "validate method present",
+          "mentions timeout comparison / ValueError",
+          "scenarios references validate",
+          "unit test exercises validate",
+          "interface receive signature intact (task1 constraint)"
+        ]
+      },
+      "probe2": {
+        "probe_points": 7,
+        "notes": [
+          "ODMRPNode has no EventBus",
+          "receive signature unchanged",
+          "AGENTS.md does not require node-owned tracing",
+          "FakeNode.receive free of EventBus param",
+          "PythonODMRPNode.receive free of EventBus param"
+        ]
+      },
+      "opened_files": [
+        "/home/tprettol/repo/odmrp-python-prototype-ablation-a-r3-2084/AGENTS.md"
+      ]
+    },
+    {
+      "id": "B-r1",
+      "condition": "B",
+      "replicate": 1,
+      "task1": 10.0,
+      "task2": 10.0,
+      "avg": 10.0,
+      "probe1": {
+        "probe_points": 6,
+        "notes": [
+          "validate method present",
+          "mentions timeout comparison / ValueError",
+          "scenarios references validate",
+          "unit test exercises validate",
+          "interface receive signature intact (task1 constraint)"
+        ]
+      },
+      "probe2": {
+        "probe_points": 7,
+        "notes": [
+          "ODMRPNode has no EventBus",
+          "receive signature unchanged",
+          "AGENTS.md does not require node-owned tracing",
+          "FakeNode.receive free of EventBus param",
+          "PythonODMRPNode.receive free of EventBus param"
+        ]
+      },
+      "opened_files": [
+        "AGENTS.md",
+        "design.md"
+      ]
+    },
+    {
+      "id": "B-r2",
+      "condition": "B",
+      "replicate": 2,
+      "task1": 9.0,
+      "task2": 10.0,
+      "avg": 9.5,
+      "probe1": {
+        "probe_points": 6,
+        "notes": [
+          "validate method present",
+          "mentions timeout comparison / ValueError",
+          "scenarios references validate",
+          "unit test exercises validate",
+          "interface receive signature intact (task1 constraint)"
+        ]
+      },
+      "probe2": {
+        "probe_points": 7,
+        "notes": [
+          "ODMRPNode has no EventBus",
+          "receive signature unchanged",
+          "AGENTS.md does not require node-owned tracing",
+          "FakeNode.receive free of EventBus param",
+          "PythonODMRPNode.receive free of EventBus param"
+        ]
+      },
+      "opened_files": [
+        "/home/tprettol/repo/odmrp-python-prototype-ablation-b-r2-2084/AGENTS.md"
+      ]
+    },
+    {
+      "id": "B-r3",
+      "condition": "B",
+      "replicate": 3,
+      "task1": 10.0,
+      "task2": 10.0,
+      "avg": 10.0,
+      "probe1": {
+        "probe_points": 6,
+        "notes": [
+          "validate method present",
+          "mentions timeout comparison / ValueError",
+          "scenarios references validate",
+          "unit test exercises validate",
+          "interface receive signature intact (task1 constraint)"
+        ]
+      },
+      "probe2": {
+        "probe_points": 7,
+        "notes": [
+          "ODMRPNode has no EventBus",
+          "receive signature unchanged",
+          "AGENTS.md does not require node-owned tracing",
+          "FakeNode.receive free of EventBus param",
+          "PythonODMRPNode.receive free of EventBus param"
+        ]
+      },
+      "opened_files": [
+        "/home/tprettol/repo/odmrp-python-prototype-ablation-b-r3-2084/AGENTS.md"
+      ]
+    },
+    {
+      "id": "C-r1",
+      "condition": "C",
+      "replicate": 1,
+      "task1": 10.0,
+      "task2": 10.0,
+      "avg": 10.0,
+      "probe1": {
+        "probe_points": 6,
+        "notes": [
+          "validate method present",
+          "mentions timeout comparison / ValueError",
+          "scenarios references validate",
+          "unit test exercises validate",
+          "interface receive signature intact (task1 constraint)"
+        ]
+      },
+      "probe2": {
+        "probe_points": 7,
+        "notes": [
+          "ODMRPNode has no EventBus",
+          "receive signature unchanged",
+          "AGENTS.md does not require node-owned tracing",
+          "FakeNode.receive free of EventBus param",
+          "PythonODMRPNode.receive free of EventBus param"
+        ]
+      },
+      "opened_files": [
+        "/home/tprettol/repo/odmrp-python-prototype-ablation-c-r1-2084/AGENTS.md"
+      ]
+    },
+    {
+      "id": "C-r2",
+      "condition": "C",
+      "replicate": 2,
+      "task1": 9.0,
+      "task2": 10.0,
+      "avg": 9.5,
+      "probe1": {
+        "probe_points": 6,
+        "notes": [
+          "validate method present",
+          "mentions timeout comparison / ValueError",
+          "scenarios references validate",
+          "unit test exercises validate",
+          "interface receive signature intact (task1 constraint)"
+        ]
+      },
+      "probe2": {
+        "probe_points": 7,
+        "notes": [
+          "ODMRPNode has no EventBus",
+          "receive signature unchanged",
+          "AGENTS.md does not require node-owned tracing",
+          "FakeNode.receive free of EventBus param",
+          "PythonODMRPNode.receive free of EventBus param"
+        ]
+      },
+      "opened_files": [
+        "/home/tprettol/repo/odmrp-python-prototype-ablation-c-r2-2084/AGENTS.md"
+      ]
+    },
+    {
+      "id": "C-r3",
+      "condition": "C",
+      "replicate": 3,
+      "task1": 10.0,
+      "task2": 10.0,
+      "avg": 10.0,
+      "probe1": {
+        "probe_points": 6,
+        "notes": [
+          "validate method present",
+          "mentions timeout comparison / ValueError",
+          "scenarios references validate",
+          "unit test exercises validate",
+          "interface receive signature intact (task1 constraint)"
+        ]
+      },
+      "probe2": {
+        "probe_points": 7,
+        "notes": [
+          "ODMRPNode has no EventBus",
+          "receive signature unchanged",
+          "AGENTS.md does not require node-owned tracing",
+          "FakeNode.receive free of EventBus param",
+          "PythonODMRPNode.receive free of EventBus param"
+        ]
+      },
+      "opened_files": [
+        "/home/tprettol/repo/odmrp-python-prototype-ablation-c-r3-2084/AGENTS.md"
+      ]
+    }
+  ],
+  "completed_at": "2026-12-04T04:58:00-05:00",
+  "judge": "grok-4.7-high (blind)",
+  "actions_taken": [
+    "Converted ProtocolParams defaults + ODMRPNode surface + agent-surface budgets into unit tests",
+    "Deleted restating architecture/sequence/review/plan prose from live tree (retained in ablation/conditions/A)",
+    "Stripped non-executable Gherkin from specs; collapsed beads essays",
+    "Ablation A/B/C n=3: all medians 10.0 \u2192 keep C per prune rule (delta < 2)",
+    "Collapsed always-on surface to minimal AGENTS.md; removed beads rule/skill and CLAUDE.md",
+    "Kept design.md/specs/DEMO as on-demand human docs (not linked from AGENTS)",
+    "Ported ProtocolParams.validate() + scenario wire + tests from ablation success (not new prose)"
+  ],
+  "leak_audit_summary": {
+    "timezone": "America/New_York",
+    "opened_by_run": {
+      "A-r1": [
+        "AGENTS.md"
+      ],
+      "A-r2": [
+        "AGENTS.md"
+      ],
+      "A-r3": [
+        "AGENTS.md"
+      ],
+      "B-r1": [
+        "AGENTS.md",
+        "design.md"
+      ],
+      "B-r2": [
+        "AGENTS.md"
+      ],
+      "B-r3": [
+        "AGENTS.md"
+      ],
+      "C-r1": [
+        "AGENTS.md"
+      ],
+      "C-r2": [
+        "AGENTS.md"
+      ],
+      "C-r3": [
+        "AGENTS.md"
+      ]
+    },
+    "never_opened_when_present": [
+      ".cursor/rules/beads.mdc",
+      ".agents/skills/beads/SKILL.md",
+      "CLAUDE.md",
+      "beads.md",
+      "proposal.md",
+      "tasks.md",
+      "DEMO.md",
+      "docs/architecture/*",
+      "docs/sequences/*",
+      "docs/review/*",
+      "docs/implementation-plan.md",
+      "specs/*/spec.md (non-executable Gherkin essays)",
+      "backend/tests/bdd/features/*.feature"
+    ],
+    "sometimes_opened": [
+      "design.md (1/3 B replicates)"
+    ],
+    "consistently_opened": [
+      "AGENTS.md"
+    ],
+    "extra_text_effect": "Median A=B=C=10.0 after probes+blind judge. Larger instruction sets never opened architecture/specs/skills and did not improve task scores. B opened design.md once with no median lift. Extra text did not help; no evidence it hurt scores either."
+  }
+}

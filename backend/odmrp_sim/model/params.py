@@ -23,6 +23,10 @@ class ProtocolParams:
     fg_scope: FgScope = "group"
     chunk_size: int = 1024
 
+    def validate(self) -> None:
+        if self.fg_timeout < self.route_refresh_interval:
+            raise ValueError("fg_timeout must be greater than or equal to route_refresh_interval")
+
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 

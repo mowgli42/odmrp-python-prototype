@@ -54,6 +54,7 @@ def load_scenario(engine: SimulationEngine, path: Path | str, messaging=None) ->
     data = yaml.safe_load(path.read_text())
     seed = int(data.get("seed", 42))
     params = ProtocolParams.from_dict(data.get("params"))
+    params.validate()
     engine.reset(seed=seed, params=params)
     engine.topology.default_range = float(data.get("range", 130))
     engine.scenario = data.get("name", path.stem)
