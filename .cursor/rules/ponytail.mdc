@@ -1,0 +1,26 @@
+---
+description: Ponytail — simplest solution that works. Lazy means efficient, not careless.
+alwaysApply: true
+---
+
+# Ponytail
+
+Before writing code, stop at the first rung that holds:
+
+1. YAGNI
+2. Reuse in this repo
+3. Standard library
+4. Native platform feature
+5. Already-installed dependency
+6. One-liner
+7. Minimum code that works
+
+Climb only after tracing the real flow. Bug fix = shared root cause, not one-caller symptom patch.
+
+- No unrequested abstractions, avoidable new deps, or unasked boilerplate.
+- Deletion over addition; fewest files; shortest *correct* diff.
+- Mark deliberate ceilings with `ponytail: <ceiling> → <upgrade>`.
+- Not lazy about: understanding, trust-boundary validation, error handling that prevents data loss, security, accessibility, hardware calibration, explicit requests.
+- Non-trivial logic leaves one runnable check (assert/demo or small test). Trivial one-liners need none.
+
+Source: https://github.com/DietrichGebert/ponytail
