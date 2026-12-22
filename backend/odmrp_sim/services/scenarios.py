@@ -80,6 +80,10 @@ def load_scenario(engine: SimulationEngine, path: Path | str, messaging=None) ->
     if overlay:
         _apply_overlay(engine, overlay)
 
+    interconnect = data.get("interconnect")
+    if interconnect:
+        engine.bind_interconnect(interconnect)
+
     # Schedule script ops as future scheduler events — do not run_until here.
     script = sorted(data.get("script", []), key=lambda s: float(s.get("at", 0)))
     _schedule_script(engine, script, messaging)
@@ -198,6 +202,7 @@ def list_scenarios(scenarios_dir: Path | str) -> list[dict[str, Any]]:
                 "has_mobility": bool(data.get("mobility")),
                 "has_overlay": bool(data.get("overlay")),
                 "has_link_model": bool(data.get("link_model")),
+                "has_interconnect": bool(data.get("interconnect")),
                 "native_nodes": sum(
                     1 for n in nodes if str(n.get("impl", "python")) in ("native", "external", "java")
                 ),

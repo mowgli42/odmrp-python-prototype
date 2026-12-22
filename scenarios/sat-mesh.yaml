@@ -1,0 +1,41 @@
+name: sat-mesh
+description: Two RF multicast domains linked by satellite gateways. Group demo is relayed; group local is filtered.
+seed: 42
+range: 130
+params:
+  route_refresh_interval: 3.0
+  fg_timeout: 9.0
+  route_timeout: 9.0
+  jq_jitter: 0.0
+  jr_delay: 0.0
+  hop_delay: 0.001
+nodes:
+  - { id: 0, x: 90, y: 180 }
+  - { id: 1, x: 180, y: 100 }
+  - { id: 2, x: 180, y: 250 }
+  - { id: 3, x: 400, y: 250 }
+  - { id: 4, x: 400, y: 100 }
+  - { id: 5, x: 490, y: 180 }
+interconnect:
+  domains:
+    alpha: [0, 1, 2]
+    bravo: [3, 4, 5]
+  satellite_links:
+    - { a: 2, b: 3, delay: 0.25 }
+  gateways:
+    - node: 2
+      ingress: { groups: [demo] }
+      egress: { groups: [demo] }
+    - node: 3
+      ingress: { groups: [demo] }
+      egress: { groups: [demo] }
+script:
+  - { at: 0.0, op: join, node: 5, group: demo }
+  - { at: 0.0, op: join, node: 4, group: local }
+  - { at: 0.0, op: join, node: 2, group: local }
+  - { at: 1.0, op: text, node: 0, group: demo, text: "cross-domain demo" }
+  - { at: 1.4, op: text, node: 1, group: local, text: "alpha only" }
+expect:
+  delivered_to: [5]
+  filtered_group: local
+  filtered_from: [4]

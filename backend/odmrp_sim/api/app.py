@@ -317,6 +317,15 @@ async def websocket_endpoint(ws: WebSocket, after_seq: int = 0):
                 if any(e["kind"] == "overlay" for e in events):
                     snap = session.engine.snapshot()
                     await ws.send_json({"type": "overlay", "overlay": snap.get("overlay")})
+                if any(
+                    e["kind"] == "gateway"
+                    or (e["kind"] == "drop" and e.get("reason") == "gateway_filter")
+                    for e in events
+                ):
+                    snap = session.engine.snapshot()
+                    await ws.send_json(
+                        {"type": "interconnect", "interconnect": snap.get("interconnect")}
+                    )
             # Detect client disconnect via receive with timeout
             try:
                 await asyncio.wait_for(ws.receive_text(), timeout=0.001)
@@ -407,6 +416,28 @@ async def load_data_plan_path(path: str = "fixtures/overlay/data-plan.json") -> 
         plan = resolve_endpoints(plan, session.engine.address_book)
     session.engine.bind_data_plan(plan)
     return plan.to_dict()
+
+
+@app.get("/api/interconnect")
+def get_interconnect_status() -> dict[str, Any]:
+    """Multicast domains, satellite links, and gateway relay filters."""
+    return session.engine.interconnect.status()
+
+
+@app.put("/api/interconnect/gateways/{node_id}/filter")
+async def replace_gateway_filter(node_id: int, body: dict[str, Any]) -> dict[str, Any]:
+    """Replace a domain gateway ingress and/or egress allow-list."""
+    from odmrp_sim.model.interconnect import RelayFilter
+
+    ingress = RelayFilter.from_dict(body["ingress"]) if "ingress" in body else None
+    egress = RelayFilter.from_dict(body["egress"]) if "egress" in body else None
+    try:
+        policy = session.engine.interconnect.replace_filter(
+            node_id, ingress=ingress, egress=egress
+        )
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=f"gateway {node_id} is not configured") from exc
+    return {"gateway": policy.to_dict(), "interconnect": session.engine.interconnect.status()}
 
 
 @app.get("/api/gateway")

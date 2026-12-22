@@ -18,6 +18,7 @@ export type ScenarioInfo = {
   has_mobility: boolean
   has_overlay?: boolean
   has_link_model?: boolean
+  has_interconnect?: boolean
   native_nodes: number
 }
 

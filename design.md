@@ -95,7 +95,11 @@ class ODMRPNode(Protocol):
 **Reason**: Simulator owns positions; physics layout would fight them; link-specific packet animation is awkward in vis-network (finding F-13).
 **Bead**: `odmrp-4z9`.
 
-### Messaging & Files
+### ADR-008 — Domain gateways filter satellite relay
+**Choice**: Separate multicast domains keep independent ODMRP meshes. A gateway is not an ODMRP neighbor of its satellite peer. It joins egress-allowed groups, relays matching payloads over the satellite link, and injects ingress-allowed payloads by originating them locally. Empty group allow-lists deny relay.
+**Reason**: Satellite capacity and domain policy should not inherit every local Join Query or multicast group.
+
+## Messaging & Files
 - Text messages are single packets (or few if large).
 - Files are split into fixed-size chunks (1 KB), each carrying a transfer-id, sequence, and total count. Receivers reassemble and expose the completed file via a download endpoint.
 

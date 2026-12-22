@@ -82,8 +82,10 @@ class SimulationEngine:
         self._rebind_neighbors()
         self.gateway = GatewayService(self, gateway_id=self.gateway_id)
         from odmrp_sim.services.sa_feed import SaFeedService
+        from odmrp_sim.services.interconnect import InterconnectService
 
         self.sa_feed = SaFeedService(self)
+        self.interconnect = InterconnectService(self)
 
     def reset(self, *, seed: int | None = None, params: ProtocolParams | None = None) -> None:
         if seed is not None:
@@ -124,6 +126,9 @@ class SimulationEngine:
             self.sa_feed.close_endpoint()
         self.gateway = GatewayService(self, gateway_id=self.gateway_id)
         self.sa_feed = SaFeedService(self)
+        from odmrp_sim.services.interconnect import InterconnectService
+
+        self.interconnect = InterconnectService(self)
         self._next_id = 0
         reset_packet_ids()
         self.bus.emit(0.0, -1, "sim", op="reset", seed=self.seed)
@@ -360,8 +365,14 @@ class SimulationEngine:
             "topology": self.topology.to_dict(),
             "nodes": nodes,
             "overlay": overlay,
+            "interconnect": self.interconnect.status(),
             "last_seq": self.bus.last_seq,
         }
+
+    def bind_interconnect(self, raw: dict) -> None:
+        from odmrp_sim.model.interconnect import InterconnectConfig
+
+        self.interconnect.bind(InterconnectConfig.from_dict(raw))
 
     def _on_deliver(self, node: NodeId, packet, previous_hop: NodeId, t: float) -> None:
         host = self.hosts.get(node)

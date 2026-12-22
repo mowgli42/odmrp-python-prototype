@@ -34,6 +34,7 @@
         <span><i class="super"></i> super node</span>
         <span><i class="tunnel"></i> tunnel peer</span>
         <span><i class="mesh"></i> mesh link</span>
+        <span><i class="sat"></i> satellite gateway</span>
         <span><i class="drop"></i> drop</span>
       </div>
     </div>
@@ -89,6 +90,7 @@
     position: absolute;
     left: 0.75rem;
     bottom: 0.75rem;
+    pointer-events: none;
     display: flex;
     flex-wrap: wrap;
     gap: 0.7rem;
@@ -143,6 +145,13 @@
     height: 3px;
     background: var(--amber);
     vertical-align: 3px;
+  }
+  .legend .sat {
+    width: 0.95rem;
+    height: 0;
+    border-top: 2px dashed #7c3aed;
+    background: transparent;
+    vertical-align: 4px;
   }
   .legend .drop {
     background: transparent;

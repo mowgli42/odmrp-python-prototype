@@ -20,7 +20,19 @@
     if (node.fg?.includes(sim.selectedGroup) || fg) tags.push('FG')
     if (node.impl && node.impl !== 'python') tags.push(node.impl)
     if (bookEntry?.capabilities?.is_super_node) tags.push('super')
+    if (sim.gatewayIds.includes(node.id)) tags.push('gateway')
     return tags
+  })
+  const gateway = $derived(
+    node ? (sim.interconnect.gateways || []).find((g) => g.node_id === node.id) ?? null : null,
+  )
+  const domain = $derived(node ? sim.interconnect.node_domains?.[String(node.id)] ?? null : null)
+  const gatewayDecisions = $derived.by(() => {
+    if (!node) return []
+    return sim.events
+      .filter((e) => e.node === node.id && (e.kind === 'gateway' || (e.kind === 'drop' && e.reason === 'gateway_filter')))
+      .slice(-6)
+      .reverse()
   })
   let logLines = $state<string[]>([])
   let logPath = $state<string | null>(null)
@@ -124,6 +136,12 @@
         <dt>Groups</dt>
         <dd>{node.members.join(', ') || '—'}</dd>
       </div>
+      {#if domain}
+        <div>
+          <dt>Domain</dt>
+          <dd>{domain}</dd>
+        </div>
+      {/if}
       <div>
         <dt>FG soft-state</dt>
         <dd>
@@ -154,6 +172,40 @@
           {/each}
         </tbody>
       </table>
+    {/if}
+
+    {#if gateway}
+      <h3>Satellite filter</h3>
+      <dl>
+        <div>
+          <dt>Peers</dt>
+          <dd>{(gateway.peers || []).join(', ') || '—'}</dd>
+        </div>
+        <div>
+          <dt>Relay in</dt>
+          <dd>{(gateway.ingress?.groups || []).join(', ') || 'deny all'}</dd>
+        </div>
+        <div>
+          <dt>Relay out</dt>
+          <dd>{(gateway.egress?.groups || []).join(', ') || 'deny all'}</dd>
+        </div>
+        <div>
+          <dt>Filtered</dt>
+          <dd>{gateway.filtered ?? 0}</dd>
+        </div>
+      </dl>
+      {#if gatewayDecisions.length}
+        <ul>
+          {#each gatewayDecisions as ev}
+            <li>
+              <span class="mono">{ev.kind === 'drop' ? 'filter' : ev.op}</span>
+              {ev.group ?? ''}
+              {ev.direction ?? ''}
+              {ev.filter_reason ?? ev.reason ?? ''}
+            </li>
+          {/each}
+        </ul>
+      {/if}
     {/if}
 
     <h3>Routes</h3>
