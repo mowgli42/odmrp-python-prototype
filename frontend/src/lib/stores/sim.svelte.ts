@@ -35,7 +35,7 @@ export type MeshHealth = 'idle' | 'forming' | 'established' | 'expiring'
 
 class SimStore {
   sim = $state({ t: 0, mode: 'paused', speed: 1, seed: 42, scenario: null as string | null })
-  topology = $state<{ nodes: Array<{ id: number; x: number; y: number; range: number }>; links: number[][] }>({
+  topology = $state<{ nodes: Array<{ id: number; x: number; y: number; range: number }>; links: number[][]; domains?: Record<string, string> }>({
     nodes: [],
     links: [],
   })
@@ -63,9 +63,26 @@ class SimStore {
       has_mobility: boolean
       has_overlay?: boolean
       has_link_model?: boolean
+      has_interconnect?: boolean
       native_nodes: number
     }>
   >([])
+  interconnect = $state<{
+    active?: boolean
+    domains?: Record<string, number[]>
+    node_domains?: Record<string, string>
+    links?: number[][]
+    gateways?: Array<{
+      node_id: number
+      domain?: string | null
+      peers?: number[]
+      ingress?: { groups?: string[]; sources?: number[] | null; kinds?: string[] | null }
+      egress?: { groups?: string[]; sources?: number[] | null; kinds?: string[] | null }
+      relayed_in?: number
+      filtered?: number
+    }>
+    recent?: Array<Record<string, unknown>>
+  }>({})
   overlay = $state<{
     mode?: string
     super_nodes?: number[]
@@ -205,6 +222,19 @@ class SimStore {
     this.topology = snap.topology
     this.nodes = snap.nodes
     if (snap.overlay) this.overlay = snap.overlay
+    if (snap.interconnect) this.interconnect = snap.interconnect
+  }
+
+  get satelliteLinks(): number[][] {
+    return this.interconnect.links || []
+  }
+
+  get gatewayIds(): number[] {
+    return (this.interconnect.gateways || []).map((g) => g.node_id).sort((a, b) => a - b)
+  }
+
+  domainOf(id: number): string | null {
+    return this.interconnect.node_domains?.[String(id)] ?? null
   }
 
   get superNodeIds(): number[] {
@@ -262,6 +292,8 @@ class SimStore {
         if (msg.overlay) this.overlay = msg.overlay
       } else if (msg.type === 'overlay') {
         if (msg.overlay) this.overlay = msg.overlay
+      } else if (msg.type === 'interconnect') {
+        if (msg.interconnect) this.interconnect = msg.interconnect
       }
     }
   }

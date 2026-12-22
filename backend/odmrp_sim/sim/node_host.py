@@ -84,6 +84,11 @@ class NodeHost:
                     index=item.index,
                     total=item.total,
                 )
+                interconnect = self._interconnect()
+                if interconnect is not None:
+                    interconnect.on_local_delivery(
+                        self.id, packet, item.message_id, item.app_kind
+                    )
         # Drop if JR unmatched and nothing tx'd — optional
         if packet.kind == PacketKind.JOIN_REPLY and not pkts:
             # either unmatched or suppressed — not necessarily a drop
@@ -117,14 +122,21 @@ class NodeHost:
                 pkt.previous_hop = self.id
             self.medium.neighbor_send(self.id, pkt, now)
 
-    def _sa_feed(self):
-        """Resolve SaFeedService from the owning engine when present."""
+    def _engine(self):
         # Medium.on_deliver is bound to SimulationEngine._on_deliver
         cb = getattr(self.medium, "on_deliver", None)
         if cb is None:
             return None
-        eng = getattr(cb, "__self__", None)
+        return getattr(cb, "__self__", None)
+
+    def _sa_feed(self):
+        """Resolve SaFeedService from the owning engine when present."""
+        eng = self._engine()
         return getattr(eng, "sa_feed", None) if eng is not None else None
+
+    def _interconnect(self):
+        eng = self._engine()
+        return getattr(eng, "interconnect", None) if eng is not None else None
 
     def _diff_state(self, before, now: float) -> None:
         after = self.impl.get_state()

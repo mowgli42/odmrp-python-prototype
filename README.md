@@ -19,7 +19,7 @@ cd frontend && npm install && npm run dev -- --host 127.0.0.1 --port 5173
 
 Open http://127.0.0.1:5173/ — see `DEMO.md` for the walkthrough and more screenshots.
 
-The UI defaults to **`dynamic-mesh`**: a 16-node grid with waypoint mobility, scripted topology churn, and two `impl: native` process nodes (NAT badges) whose NDJSON IPC is tailed from `traces/native-*.log` in the inspector. Switch to `basic-mesh` for the classic 6-node ring, **`markov-mesh`** for the same ring with a configurable nested Markov RF link model (links flap UP/DOWN on an interval so Play can run longer under churn), or **`overlay-mesh`** for the IPsec tunnel overlay (address book, logical neighbors, super-node recommendations, OMS data plan — see `docs/overlay-ipsec-sketch.md` and `fixtures/overlay/`).
+The UI defaults to **`dynamic-mesh`**: a 16-node grid with waypoint mobility, scripted topology churn, and two `impl: native` process nodes (NAT badges) whose NDJSON IPC is tailed from `traces/native-*.log` in the inspector. Switch to `basic-mesh` for the classic 6-node ring, **`markov-mesh`** for the same ring with a configurable nested Markov RF link model (links flap UP/DOWN on an interval so Play can run longer under churn), **`overlay-mesh`** for the IPsec tunnel overlay (address book, logical neighbors, super-node recommendations, OMS data plan — see `docs/overlay-ipsec-sketch.md` and `fixtures/overlay/`), or **`sat-mesh`** for two RF multicast domains joined by satellite gateways. Each gateway relays only the groups on its ingress and egress allow-lists; other groups stay inside the originating domain (`specs/interconnect/spec.md`).
 
 Native node inspector (log monitor):
 
@@ -70,6 +70,7 @@ specs/
   test-harness/spec.md
   java-reference/spec.md   # minimal Java ODMRPNode + differential tests
   overlay/spec.md          # IPsec tunnel overlay, address book, OMS data plan
+  interconnect/spec.md     # multicast domains, satellite gateways, relay filters
 docs/
   overlay-ipsec-sketch.md
 fixtures/overlay/          # address-book, data-plan, super-node-push examples

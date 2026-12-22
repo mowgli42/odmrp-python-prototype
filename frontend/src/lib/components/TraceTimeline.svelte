@@ -12,6 +12,7 @@
     if (e.kind === 'state.fg') return `${e.op} ${e.group}`
     if (e.kind === 'state.route') return `${e.op} src=${e.source}→${e.next_hop}`
     if (e.kind === 'sim') return String(e.op)
+    if (e.kind === 'gateway') return `${e.op ?? ''} ${e.group ?? ''} ${e.direction ?? ''}`.trim()
     return ''
   }
 

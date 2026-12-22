@@ -57,6 +57,12 @@
   function isSuper(id: number) {
     return sim.superNodeIds.includes(id)
   }
+  function isGateway(id: number) {
+    return sim.gatewayIds.includes(id)
+  }
+  function domainOf(id: number) {
+    return sim.interconnect.node_domains?.[String(id)] ?? ''
+  }
 
   const logicalLinks = $derived(sim.showLogicalLinks ? sim.logicalLinks : [])
   const recFlashes = $derived(sim.flashRecs.filter((r) => performance.now() - r.born < 1200))
@@ -100,6 +106,14 @@
     {/if}
   {/each}
 
+  {#each sim.satelliteLinks as [a, b]}
+    {@const na = sim.topology.nodes.find((n) => n.id === a)}
+    {@const nb = sim.topology.nodes.find((n) => n.id === b)}
+    {#if na && nb}
+      <line class="satellite" x1={sx(na.x)} y1={sy(na.y)} x2={sx(nb.x)} y2={sy(nb.y)} />
+    {/if}
+  {/each}
+
   {#each logicalLinks as [a, b]}
     {@const na = sim.topology.nodes.find((n) => n.id === a)}
     {@const nb = sim.topology.nodes.find((n) => n.id === b)}
@@ -132,7 +146,7 @@
     {/if}
   {/each}
 
-  {#each animPackets as p (p.id + '-' + p.to + '-' + p.born)}
+  {#each animPackets as p (p.id + '-' + p.from + '-' + p.to + '-' + p.born)}
     {@const na = sim.topology.nodes.find((n) => n.id === p.from)}
     {@const nb = sim.topology.nodes.find((n) => n.id === p.to)}
     {#if na && nb}
@@ -160,6 +174,8 @@
     {@const src = isSource(n.id)}
     {@const native = isNative(n.id)}
     {@const sup = isSuper(n.id)}
+    {@const gw = isGateway(n.id)}
+    {@const domain = domainOf(n.id)}
     {@const sel = sim.selected === n.id}
     {@const op = fgOpacity(n.id)}
     {#if fg}
@@ -175,6 +191,7 @@
         class:fg
         class:native
         class:super={sup}
+        class:gateway={gw}
         class:selected={sel}
         x={x - 13}
         y={y - 13}
@@ -192,6 +209,7 @@
         class:member={mem}
         class:native
         class:super={sup}
+        class:gateway={gw}
         class:selected={sel}
         cx={x}
         cy={y}
@@ -212,9 +230,15 @@
     {#if sup}
       <text class="badge super-badge" x={x - 28} y={y - 14}>SUPER</text>
     {/if}
+    {#if domain}
+      <text class="domain" x={x} y={y - 20} text-anchor="middle">{domain}</text>
+    {/if}
+    {#if gw}
+      <text class="badge gateway-badge" x={x + 16} y={y + 22}>GW</text>
+    {/if}
   {/each}
 
-  {#each drops as d (d.node + '-' + d.born)}
+  {#each drops as d, i (d.node + '-' + d.reason + '-' + d.born + '-' + i)}
     {@const n = sim.topology.nodes.find((nn) => nn.id === d.node)}
     {#if n}
       {@const x = sx(n.x)}
@@ -250,6 +274,25 @@
     stroke-width: 1.6;
     stroke-dasharray: 5 4;
     opacity: 0.7;
+  }
+  .satellite {
+    stroke: #7c3aed;
+    stroke-width: 2.2;
+    stroke-dasharray: 8 5;
+    opacity: 0.9;
+  }
+  .node.gateway {
+    stroke: #7c3aed;
+  }
+  .badge.gateway-badge {
+    fill: #7c3aed;
+    font-size: 8px;
+  }
+  .domain {
+    fill: #64748b;
+    font-family: var(--sans);
+    font-size: 9px;
+    pointer-events: none;
   }
   .rec {
     stroke: var(--coral);

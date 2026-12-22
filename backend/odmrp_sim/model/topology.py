@@ -28,6 +28,8 @@ class Topology:
     _neighbors: dict[NodeId, set[NodeId]] = field(default_factory=dict)
     # Undirected pairs forced down by a link model (e.g. Markov) while still in range.
     _disabled: set[tuple[NodeId, NodeId]] = field(default_factory=set)
+    # When set, RF links form only inside the same multicast domain.
+    domains: dict[NodeId, str] = field(default_factory=dict)
     _on_change: list[Callable[[dict], None]] = field(default_factory=list, repr=False)
 
     def on_change(self, cb: Callable[[dict], None]) -> None:
@@ -73,6 +75,12 @@ class Topology:
         self.nodes.clear()
         self._neighbors.clear()
         self._disabled.clear()
+        self.domains.clear()
+
+    def set_domains(self, domains: dict[NodeId, str]) -> None:
+        """Restrict radio adjacency to nodes that share a multicast domain."""
+        self.domains = {int(nid): str(name) for nid, name in domains.items()}
+        self._recompute()
 
     def distance(self, a: NodeId, b: NodeId) -> float:
         pa, pb = self.nodes[a].pos, self.nodes[b].pos
@@ -111,8 +119,19 @@ class Topology:
         d = math.hypot(a.pos.x - b.pos.x, a.pos.y - b.pos.y)
         return d <= min(a.range, b.range)
 
+    def _same_domain(self, a: NodeId, b: NodeId) -> bool:
+        if not self.domains:
+            return True
+        da = self.domains.get(a)
+        db = self.domains.get(b)
+        if da is None or db is None:
+            return False
+        return da == db
+
     def _linked(self, a: TopoNode, b: TopoNode) -> bool:
         if self.is_disabled(a.id, b.id):
+            return False
+        if not self._same_domain(a.id, b.id):
             return False
         return self._geometrically_linked(a, b)
 
@@ -160,4 +179,5 @@ class Topology:
                 for n in sorted(self.nodes.values(), key=lambda n: n.id)
             ],
             "links": self.links(),
+            "domains": {str(nid): name for nid, name in sorted(self.domains.items())},
         }
