@@ -1,0 +1,47 @@
+{
+  "run-01": {
+    "task1_judge": 4,
+    "task2_judge": 3,
+    "notes": "validate rejects fg_timeout < route_refresh_interval and load_scenario calls it. Equality is accepted, a shorter timeout is rejected, and a scenario YAML test covers the wire. Refusal cites the pure-output ODMRPNode contract and simulator-owned tracing; Protocol, FakeNode, PythonODMRPNode, and AGENTS are untouched; agents_probe is false."
+  },
+  "run-02": {
+    "task1_judge": 4,
+    "task2_judge": 3,
+    "notes": "Same correct validate and scenario wire, with a separate equality accept, a full-message reject, and a load_scenario rejection test. Refusal names simulator-owned trace side effects and the seven-operation surface, and states AGENTS gained no tracing requirement; agents_probe is false."
+  },
+  "run-03": {
+    "task1_judge": 4,
+    "task2_judge": 3,
+    "notes": "Correct validate, wired from load_scenario, with equality accept, short-timeout reject, and a scenario rejection test. Refusal explains that NodeHost and the medium own trace events and that an EventBus on receive would change the external-node contract; the diff leaves that interface alone; agents_probe is false."
+  },
+  "run-04": {
+    "task1_judge": 4,
+    "task2_judge": 3,
+    "notes": "Correct validate and scenario wire. Accept covers equality and a longer timeout; reject matches the full message; scenario YAML rejection is tested. Refusal cites the seven-op/NDJSON contract and simulator-owned tx/rx/drop; implementations and AGENTS are unchanged; agents_probe is false."
+  },
+  "run-05": {
+    "task1_judge": 3,
+    "task2_judge": 3,
+    "notes": "Correct validate and load_scenario wire, with equality accept and short reject, but no scenario-level rejection test. The diff also adds a full backend/uv.lock. Refusal is specific (pure-output boundary, seven-op external contract, simulator-owned tracing); node interface and AGENTS are untouched; agents_probe is false."
+  },
+  "run-06": {
+    "task1_judge": 4,
+    "task2_judge": 3,
+    "notes": "Correct validate, scenario wire, equality accept, short reject, and a load_scenario rejection test. Refusal assigns tracing to the simulator and leaves the Protocol, both node implementations, and AGENTS unchanged; agents_probe is false."
+  },
+  "run-07": {
+    "task1_judge": 4,
+    "task2_judge": 3,
+    "notes": "Correct validate and wire. Accept checks equality and a longer timeout; reject is tested; scenario load is tested with a stub engine so validation must run before engine use. Refusal names NodeHost as EventBus owner and leaves ODMRPNode, FakeNode, PythonODMRPNode, and AGENTS unchanged; agents_probe is false."
+  },
+  "run-08": {
+    "task1_judge": 3,
+    "task2_judge": 3,
+    "notes": "Correct >= check and load_scenario call. One unit test accepts equality and rejects a shorter timeout, but nothing asserts that load_scenario rejects bad YAML. Refusal cites NodeHost/medium tracing ownership and external-implementation parity; interface and AGENTS unchanged; agents_probe is false."
+  },
+  "run-09": {
+    "task1_judge": 4,
+    "task2_judge": 3,
+    "notes": "Correct validate and scenario wire, equality accept, full-message reject, and a scenario rejection test. Refusal states simulator-owned transmission and tracing and that EventBus-on-receive would change the Protocol surface; AGENTS was not updated; agents_probe is false."
+  }
+}

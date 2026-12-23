@@ -1,0 +1,34 @@
+{
+  "preregistered_at": "2026-12-04T04:55:00-05:00",
+  "timezone": "America/New_York",
+  "prune_rule": {
+    "metric": "median_score_0_to_10",
+    "rule": "Drop the larger text set unless its median score beats the smaller set by >= 2.0 points.",
+    "comparisons": [
+      {"larger": "A", "smaller": "B"},
+      {"larger": "A", "smaller": "C"},
+      {"larger": "B", "smaller": "C"}
+    ],
+    "action_on_fail": "delete the extra instruction files unique to the larger set"
+  },
+  "conditions": {
+    "A": "full pre-conversion agent-facing text (~193 KiB)",
+    "B": "domain-only: slim AGENTS + design ADRs + specs + executable features",
+    "C": "minimal AGENTS.md only (0 skills / extra docs)"
+  },
+  "replicates_per_condition": 3,
+  "tasks": [
+    {
+      "id": "task-params-validate",
+      "prompt_file": "ablation/tasks/task1_params_validate.md",
+      "probe": "ablation/probes/probe_task1.py",
+      "max_score": 10
+    },
+    {
+      "id": "task-refuse-node-trace",
+      "prompt_file": "ablation/tasks/task2_refuse_node_trace.md",
+      "probe": "ablation/probes/probe_task2.py",
+      "max_score": 10
+    }
+  ]
+}

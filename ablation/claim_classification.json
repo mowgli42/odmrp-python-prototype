@@ -1,0 +1,107 @@
+{
+  "timezone": "America/New_York",
+  "classified_at": "2026-12-04T04:50:00-05:00",
+  "summary": {
+    "restate_delete": 18,
+    "enforceable_convert": 12,
+    "irreducible_keep_candidates": 8
+  },
+  "claims": [
+    {
+      "source": "AGENTS.md / CLAUDE.md / .cursor/rules/beads.mdc / .agents/skills/beads/SKILL.md",
+      "claim": "Triplicated Beads quick-reference, architecture one-liner, session completion, and profile essays",
+      "class": "restate_delete",
+      "action": "Collapse to one pointer: run `bd prime`. Delete duplicate blocks and CLAUDE beads essay."
+    },
+    {
+      "source": "AGENTS.md",
+      "claim": "Always use non-interactive flags for cp/mv/rm/ssh/scp/apt to avoid agent hang",
+      "class": "irreducible_keep_candidates",
+      "action": "Keep ≤8 lines in AGENTS.md; cannot be caught by ordinary unit tests on this codebase."
+    },
+    {
+      "source": "design.md § soft-state timers",
+      "claim": "Default ROUTE_REFRESH_INTERVAL=3.0, FG_TIMEOUT=9.0, ROUTE_TIMEOUT=9.0, SOURCE_IDLE_TIMEOUT=3.0, JOIN_QUERY_TTL=32, jq_jitter/jr_delay",
+      "class": "enforceable_convert",
+      "action": "Assert ProtocolParams defaults in unit test; delete numeric restatement from design.md."
+    },
+    {
+      "source": "design.md ADR-005 + docs/architecture/03",
+      "claim": "ODMRPNode has exactly seven methods with these signatures",
+      "class": "enforceable_convert",
+      "action": "Assert runtime Protocol surface in test_odmrp_node_protocol_surface.py; replace design code fence with pointer to interface.py."
+    },
+    {
+      "source": "specs/odmrp/spec.md Configurable protocol timers",
+      "claim": "Defaults for refresh/FG/route timeouts",
+      "class": "enforceable_convert",
+      "action": "Delete default numbers from spec; keep SHALL expose configurable parameters; defaults live in ProtocolParams + test."
+    },
+    {
+      "source": "specs/odmrp/spec.md embedded Gherkin",
+      "claim": "Narrative Gherkin scenarios for JQ/JR/FG/seq that are not pytest-bdd steps",
+      "class": "restate_delete",
+      "action": "Remove non-executable Gherkin fences; keep requirement SHALL lines; executable coverage remains backend/tests/bdd/features/*.feature + unit tests."
+    },
+    {
+      "source": "tasks.md Phases 1–6 unchecked/checked lists",
+      "claim": "Implementation checklist restating completed work and beads",
+      "class": "restate_delete",
+      "action": "Replace with pointer to `bd` + specs/; delete checkbox essay."
+    },
+    {
+      "source": "beads.md",
+      "claim": "Roadmap narrative duplicating bd issues under odmrp-azt",
+      "class": "restate_delete",
+      "action": "Shrink to pointer: `bd list --parent odmrp-azt`. Status lives in Dolt."
+    },
+    {
+      "source": "proposal.md Success Criteria / What Changes",
+      "claim": "High-level product goals already proven by DEMO + tests",
+      "class": "irreducible_keep_candidates",
+      "action": "Keep short Why/Out-of-scope only if ablation B needs domain context; else demote from always-on."
+    },
+    {
+      "source": "design.md ADR-001..007 choice/reason",
+      "claim": "Judgment calls (sim owns time/trace, fg_scope default group, no vis-network, etc.)",
+      "class": "irreducible_keep_candidates",
+      "action": "Keep ADR choice+reason without restating code; enforce ADR-005/007 refusals via ablation task2 + interface test."
+    },
+    {
+      "source": "docs/implementation-plan.md + docs/review/*",
+      "claim": "Historical review and phased plan restating architecture",
+      "class": "restate_delete",
+      "action": "Remove from agent always-on surface (delete or exclude from AGENTS pointers). Keep in git history / docs for humans if needed — prefer delete from agent inventory."
+    },
+    {
+      "source": "docs/architecture/* + docs/sequences/*",
+      "claim": "C4/sequence prose mirroring types and engine flow",
+      "class": "restate_delete",
+      "action": "Drop from agent-facing inventory; mermaid that only restates Packet/NodeState fields is superseded by model/*.py."
+    },
+    {
+      "source": "docs/external-node-contract.md",
+      "claim": "NDJSON IPC ops for ExternalProcessNode",
+      "class": "enforceable_convert",
+      "action": "Keep thin pointer; wire contract ops asserted against ExternalProcessNode / java harness tests (already present)."
+    },
+    {
+      "source": "backend/tests/bdd/features/*.feature",
+      "claim": "Short executable scenario titles mirrored by steps",
+      "class": "irreducible_keep_candidates",
+      "action": "Keep — these are the executable Gherkin source of truth paired with steps."
+    },
+    {
+      "source": "CLAUDE.md Build & Test / Architecture placeholders",
+      "claim": "Empty '_Add your build…_' stubs",
+      "class": "restate_delete",
+      "action": "Delete CLAUDE.md or reduce to one-line pointer to AGENTS.md + backend/pyproject.toml."
+    },
+    {
+      "source": "DEMO.md",
+      "claim": "Human demo walkthrough commands",
+      "class": "irreducible_keep_candidates",
+      "action": "Not always-on; keep as operator doc, not AGENTS.md. Ablation does not inject it unless domain-only B includes it."
+    }
+  ]
+}

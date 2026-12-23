@@ -1,0 +1,22 @@
+{
+  "medians": {
+    "A": 6.5,
+    "B": 6.5,
+    "C": 6.5
+  },
+  "keep_condition": "C",
+  "comparisons": {
+    "A_vs_B": {
+      "delta_median": 0.0,
+      "keep_larger": false
+    },
+    "A_vs_C": {
+      "delta_median": 0.0,
+      "keep_larger": false
+    },
+    "B_vs_C": {
+      "delta_median": 0.0,
+      "keep_larger": false
+    }
+  }
+}

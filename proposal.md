@@ -1,32 +1,10 @@
-# Proposal: ODMRP Python Prototype with Visualization and Test Harness Potential
+# Proposal: ODMRP Python Prototype
 
 ## Why
-Implement a faithful, observable Python prototype of the On-Demand Multicast Routing Protocol (ODMRP) for mobile ad hoc networks (MANETs), with a **minimal first-party Java reference** behind the same `ODMRPNode` interface for differential testing. Third-party Java repos are not the success baseline; the in-repo Java agent must match Python on `basic-mesh`. Later validation targets include C++ and Rust.
+Faithful, observable Python ODMRP prototype (Join Query / Join Reply, FG mesh, soft-state) with a minimal in-repo Java reference behind the same `ODMRPNode` interface for differential testing. Dual purpose: learning/demo vehicle and future multi-language harness.
 
-The prototype serves dual purposes:
-1. A learning and demonstration vehicle for ODMRP mechanics (Join Query/Join Reply, forwarding group mesh, soft-state, duplicate detection).
-2. A future test harness foundation where the Python simulator can drive and observe external protocol implementations.
+## Out of scope (initial)
+Real PHY, full mobility models, auth/encryption, multi-process deploy.
 
-## What Changes
-- New Python FastAPI backend that simulates a configurable MANET of nodes.
-- Each node runs an independent ODMRP state machine.
-- Connectivity determined by Euclidean distance + range (with optional mobility later).
-- Svelte frontend that visualizes nodes, links, forwarding-group membership, group membership, and live traffic.
-- Support for multicast text messaging and simple file transfers.
-- OpenSpec + Gherkin that captures validated behavior, including `specs/java-reference/spec.md` for the minimal Java ODMRPNode and differential tests, and leaves seams for later C++/Rust nodes.
-
-## Impact
-- Enables rapid experimentation with ODMRP parameters (refresh interval, FG timeout, etc.).
-- Provides a visual, interactive demo suitable for education and validation.
-- Creates a clean boundary (control plane + data plane hooks) so future language implementations can be dropped in and compared against the Python reference.
-
-## Out of Scope for Initial Prototype
-- Real radio/PHY modeling (packet loss, collisions beyond simple drop probability).
-- Full mobility models (random waypoint can be added later).
-- Authentication, encryption, or production-grade reliability.
-- Distributed multi-process deployment (single-process sim is sufficient for prototype).
-
-## Success Criteria
-- A user can open the Svelte UI, see nodes, join a multicast group from one or more nodes, send a message or small file from a source, and observe the ODMRP mesh form and data traverse the forwarding group.
-- Gherkin scenarios cover the core protocol flows and are executable against the running system.
-- Architecture leaves clear interfaces for later external node implementations.
+## Success
+UI can form a mesh and deliver multicast; executable BDD covers core flows; `ODMRPNode` stays the external-impl seam. Details: `design.md`, `specs/`, `DEMO.md`.

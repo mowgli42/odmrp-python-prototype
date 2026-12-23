@@ -1,0 +1,141 @@
+{
+  "total_bytes": 42841,
+  "file_count": 27,
+  "files": [
+    {
+      "path": "docs/mockups/README.md",
+      "bytes": 6205,
+      "kind": "docs"
+    },
+    {
+      "path": "specs/overlay/spec.md",
+      "bytes": 4883,
+      "kind": "spec"
+    },
+    {
+      "path": "docs/overlay-ipsec-sketch.md",
+      "bytes": 4030,
+      "kind": "docs"
+    },
+    {
+      "path": "DEMO.md",
+      "bytes": 3876,
+      "kind": "post_conversion"
+    },
+    {
+      "path": "design.md",
+      "bytes": 2805,
+      "kind": "post_conversion"
+    },
+    {
+      "path": "specs/java-reference/spec.md",
+      "bytes": 2693,
+      "kind": "spec"
+    },
+    {
+      "path": "specs/simulation/spec.md",
+      "bytes": 2117,
+      "kind": "spec"
+    },
+    {
+      "path": "docs/external-node-contract.md",
+      "bytes": 2036,
+      "kind": "docs"
+    },
+    {
+      "path": "specs/odmrp/spec.md",
+      "bytes": 2015,
+      "kind": "spec"
+    },
+    {
+      "path": "specs/test-harness/spec.md",
+      "bytes": 1540,
+      "kind": "spec"
+    },
+    {
+      "path": "backend/tests/bdd/features/scenario_playback.feature",
+      "bytes": 1466,
+      "kind": "gherkin"
+    },
+    {
+      "path": "backend/tests/bdd/features/jreap_sa_feed.feature",
+      "bytes": 1134,
+      "kind": "gherkin"
+    },
+    {
+      "path": "backend/tests/bdd/features/gateway_dataplan.feature",
+      "bytes": 1111,
+      "kind": "gherkin"
+    },
+    {
+      "path": "specs/visualization/spec.md",
+      "bytes": 1064,
+      "kind": "spec"
+    },
+    {
+      "path": "backend/tests/bdd/features/overlay_unicast.feature",
+      "bytes": 1028,
+      "kind": "gherkin"
+    },
+    {
+      "path": "specs/messaging/spec.md",
+      "bytes": 1012,
+      "kind": "spec"
+    },
+    {
+      "path": "backend/tests/bdd/features/markov_links.feature",
+      "bytes": 746,
+      "kind": "gherkin"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 590,
+      "kind": "post_conversion"
+    },
+    {
+      "path": "proposal.md",
+      "bytes": 578,
+      "kind": "post_conversion"
+    },
+    {
+      "path": ".agents/skills/beads/SKILL.md",
+      "bytes": 367,
+      "kind": "post_conversion"
+    },
+    {
+      "path": "docs/architecture/README.md",
+      "bytes": 365,
+      "kind": "docs"
+    },
+    {
+      "path": "backend/tests/bdd/features/basic_mesh.feature",
+      "bytes": 302,
+      "kind": "gherkin"
+    },
+    {
+      "path": ".cursor/rules/beads.mdc",
+      "bytes": 232,
+      "kind": "post_conversion"
+    },
+    {
+      "path": "tasks.md",
+      "bytes": 207,
+      "kind": "post_conversion"
+    },
+    {
+      "path": ".agents/skills/beads/agents/openai.yaml",
+      "bytes": 175,
+      "kind": "post_conversion"
+    },
+    {
+      "path": "beads.md",
+      "bytes": 149,
+      "kind": "post_conversion"
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 115,
+      "kind": "post_conversion"
+    }
+  ]
+}
